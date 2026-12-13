@@ -267,6 +267,7 @@
 
   <audio id="custom-audio-el" src="./AP_Dhillon_Gurinder_Gill_Intense_-_Excuses_(mp3.pm).mp3" loop preload="auto" playsinline></audio>
   <audio id="voice-note-el" src="./Buji.mp3" preload="auto" playsinline></audio>
+  <audio id="slideshow-audio-el" src="./slideshow.mp3" loop preload="auto" playsinline></audio>
 
   <header class="relative z-30 w-full max-w-2xl px-4 sm:px-6 pt-4 pb-2 flex items-center justify-between gap-2">
     <div class="flex items-center gap-2">
@@ -622,7 +623,7 @@
           <button type="button" onclick="nextPhoto()" aria-label="Next memory" class="z-20 w-9 h-9 rounded-full bg-velvet-900 border border-luxgold-400 text-luxgold-300 shadow-md flex items-center justify-center hover:bg-royal-800 active:scale-95 transition cursor-pointer ml-2 sm:ml-3 shrink-0 text-lg">›</button>
         </div>
         <div class="flex items-center justify-center gap-4 mt-4 mb-5">
-          <div id="carousel-dots" class="flex items-center gap-2"></div>
+          <div id="carousel-dots" class="flex items-center gap-1.5"></div>
           <button id="btn-slideshow" type="button" onclick="toggleSlideshow()" class="px-3 py-1 rounded-full text-[11px] font-semibold bg-royal-800 border border-luxgold-400/60 text-sunshine-300 hover:bg-royal-500/40 transition cursor-pointer">▶ Slideshow</button>
         </div>
         <button type="button" onclick="goToStage(12)" class="btn-coquette px-8 py-3 rounded-full font-bold text-sm sm:text-base cursor-pointer">Scratch Your Love Coupons 🎟️</button>
@@ -861,6 +862,60 @@
           "caption": "To many more flights, cities & birthdays together",
           "fallback": "candle",
           "sticker": "💖"
+        },
+        {
+          "url": "./photo7.jpg",
+          "caption": "The smile that makes every mile worth it",
+          "fallback": "sunset",
+          "sticker": "✨"
+        },
+        {
+          "url": "./photo8.jpg",
+          "caption": "My favourite moments are always the ones with you",
+          "fallback": "roses",
+          "sticker": "🌹"
+        },
+        {
+          "url": "./photo9.jpg",
+          "caption": "Holding onto these little memories forever",
+          "fallback": "starry",
+          "sticker": "🦋"
+        },
+        {
+          "url": "./photo10.jpg",
+          "caption": "Forever my Princess Buji, today & always",
+          "fallback": "bouquet",
+          "sticker": "👑"
+        },
+        {
+          "url": "./photo11.jpg",
+          "caption": "Every little detail with you stays in my heart",
+          "fallback": "candle",
+          "sticker": "💕"
+        },
+        {
+          "url": "./photo12.jpg",
+          "caption": "From city to city, you are always my favourite view",
+          "fallback": "sunset",
+          "sticker": "🌆"
+        },
+        {
+          "url": "./photo13.jpg",
+          "caption": "Sweetest laughter and the brightest days",
+          "fallback": "roses",
+          "sticker": "🌸"
+        },
+        {
+          "url": "./photo14.jpg",
+          "caption": "Counting down to every next moment together",
+          "fallback": "starry",
+          "sticker": "🌙"
+        },
+        {
+          "url": "./photo15.jpg",
+          "caption": "Here is to our story shining brighter every year",
+          "fallback": "bouquet",
+          "sticker": "🎀"
         }
       ],
       "letterBody": "Happy Birthday, my sweetest princess! Even when we're miles apart, you are the closest thing to my heart every single second of the day.\n\nThank you for being my calm in the chaos, my favourite laugh, and the prettiest chapter of my life. I adore everything about you—your sparkling smile, your kind heart, and the magic you bring into my world.\n\nToday I wish you endless happiness, warm hugs, and every single dream your heart holds. I can't wait to spoil you on all our birthdays to come.",
@@ -876,7 +931,7 @@
     const TOTAL_STAGES = 14;
     let currentStage = 1, candleLit = false, wishMade = false, poppedCount = 0;
     let jarNoteIdx = -1, quizIdx = 0, currentPhotoIdx = 0, slideshowTimer = null;
-    let couponsInitialized = false, voicePlaying = false, voiceFallbackTimer = null, resumeMusicAfterVoice = false; let resumeMusicAfterVideo = false;
+    let couponsInitialized = false, voicePlaying = false, voiceFallbackTimer = null, resumeMusicAfterVoice = false; let resumeMusicAfterVideo = false; let isSlideshowMusicPlaying = false, resumeMusicAfterSlideshow = false;
 
     const SECRET_COMPLIMENTS = [
       "Certified Princess 👑", "Prettiest smile in the world 💕", "Rajesh's favourite person 🎀",
@@ -1059,6 +1114,12 @@
       const pill = document.getElementById('music-pill');
       const playBtn = document.getElementById('btn-music-play');
       const nameEl = document.getElementById('track-name');
+      if (isSlideshowMusicPlaying) {
+        nameEl.textContent = 'Scrapbook Song 💕';
+        pill.classList.add('music-playing');
+        playBtn.textContent = '⏸';
+        return;
+      }
       const playingCustom = KEEPSAKE.customAudioData && !useBuiltinTracks;
       nameEl.textContent = playingCustom ? (KEEPSAKE.customAudioName || 'Excuses — AP Dhillon') : TRACKS[currentTrackIdx].name;
       if (isMusicPlaying) { pill.classList.add('music-playing'); playBtn.textContent = '⏸'; }
@@ -1102,9 +1163,54 @@
       updateMusicUI();
     }
 
-    function toggleMusicPlay() { isMusicPlaying ? pauseMusic() : startMusic(); }
+    function startSlideshowMusic() {
+      const sEl = document.getElementById('slideshow-audio-el');
+      if (!sEl) return;
+      sEl.currentTime = 0;
+      const p = sEl.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          if (currentStage !== 11) { sEl.pause(); sEl.currentTime = 0; return; }
+          isSlideshowMusicPlaying = true;
+          if (isMusicPlaying) { resumeMusicAfterSlideshow = true; pauseMusic(); }
+          updateMusicUI();
+        }).catch(() => {
+          // Safe fallback: slideshow.mp3 missing or blocked -> keep Excuses playing
+        });
+      }
+    }
+
+    function stopSlideshowMusic(shouldResumeBg = true) {
+      const sEl = document.getElementById('slideshow-audio-el');
+      if (sEl && !sEl.paused) { sEl.pause(); sEl.currentTime = 0; }
+      isSlideshowMusicPlaying = false;
+      if (shouldResumeBg && resumeMusicAfterSlideshow) {
+        resumeMusicAfterSlideshow = false;
+        startMusic();
+      } else {
+        if (!shouldResumeBg) resumeMusicAfterSlideshow = false;
+        updateMusicUI();
+      }
+    }
+
+    function toggleMusicPlay() {
+      if (isSlideshowMusicPlaying) { stopSlideshowMusic(false); return; }
+      if (currentStage === 11 && !isMusicPlaying) {
+        const sEl = document.getElementById('slideshow-audio-el');
+        if (sEl) {
+          const p = sEl.play();
+          if (p && typeof p.then === 'function') {
+            p.then(() => { isSlideshowMusicPlaying = true; updateMusicUI(); })
+             .catch(() => { startMusic(); });
+            return;
+          }
+        }
+      }
+      isMusicPlaying ? pauseMusic() : startMusic();
+    }
 
     function nextTrack() {
+      if (isSlideshowMusicPlaying) stopSlideshowMusic(false);
       const audioEl = document.getElementById('custom-audio-el');
       if (KEEPSAKE.customAudioData && !useBuiltinTracks) {
         if (audioEl && !audioEl.paused) audioEl.pause();
@@ -1275,7 +1381,7 @@
     function prevStage() { if (currentStage > 1) goToStage(currentStage - 1); }
 
     function goToStage(num) {
-      stopSlideshow(); stopVoiceNote(); stopFinaleVideo();
+      stopSlideshow(); stopVoiceNote(); stopFinaleVideo(); if (currentStage === 11 && num !== 11) stopSlideshowMusic(true);
       document.querySelectorAll('.stage').forEach(el => el.classList.remove('active'));
       const target = document.getElementById(`stage-${num}`); if (!target) return;
       currentStage = num; target.classList.add('active'); renderProgressDots();
@@ -1285,7 +1391,7 @@
       else if (num === 7) drawWheel();
       else if (num === 9) renderTimeline();
       else if (num === 10) renderQuiz();
-      else if (num === 11) renderPolaroid();
+      else if (num === 11) { currentPhotoIdx = 0; renderPolaroid(); startSlideshowMusic(); startSlideshow(); }
       else if (num === 12) initScratchCoupons();
       else if (num === 13) renderLetterText();
       else if (num === 14) { playHarpChime(); spawnConfettiShower(45); }
@@ -1530,9 +1636,14 @@
     }
     function prevPhoto() { currentPhotoIdx = (currentPhotoIdx - 1 + KEEPSAKE.memories.length) % KEEPSAKE.memories.length; renderPolaroid(); }
     function nextPhoto() { currentPhotoIdx = (currentPhotoIdx + 1) % KEEPSAKE.memories.length; renderPolaroid(); }
-    function toggleSlideshow() {
+    function startSlideshow() {
+      stopSlideshow();
       const btn = document.getElementById('btn-slideshow');
-      if (slideshowTimer) stopSlideshow(); else { btn.textContent = '⏸ Pause'; slideshowTimer = setInterval(nextPhoto, 3200); }
+      if (btn) btn.textContent = '⏸ Pause';
+      slideshowTimer = setInterval(nextPhoto, 3000);
+    }
+    function toggleSlideshow() {
+      if (slideshowTimer) stopSlideshow(); else startSlideshow();
     }
     function stopSlideshow() {
       if (slideshowTimer) { clearInterval(slideshowTimer); slideshowTimer = null; const btn = document.getElementById('btn-slideshow'); if (btn) btn.textContent = '▶ Slideshow'; }
