@@ -705,8 +705,18 @@
         <h1 class="font-script text-4xl sm:text-5xl text-luxgold-300 leading-tight mb-1">Happy Birthday, <span data-recipient>Buji</span> ❤️</h1>
         <div id="finale-video-card" class="w-full rounded-2xl bg-gradient-to-br from-royal-900 via-velvet-950 to-hotpink-600/20 border-2 border-luxgold-400/80 p-3 mb-4 shadow-xl text-left">
           <div class="flex items-center justify-between mb-2 px-1">
-            <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-sunshine-300">🎬 A Special Clip For You 🎀</span>
-            <span id="finale-video-status" class="text-[10px] text-royal-300 font-medium">Tap play to watch</span>
+            <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-sunshine-300">🎬 Special Clips For You 🎀</span>
+            <span id="finale-video-status" class="text-[10px] text-royal-300 font-medium">Clip 1 of 2 • Tap play</span>
+          </div>
+          <div class="flex items-center gap-2 mb-2.5">
+            <button id="btn-clip-1" type="button" onclick="selectFinaleVideo(0, true)"
+              class="flex-1 py-1.5 rounded-full text-[11px] font-bold bg-gradient-to-r from-hotpink-500 to-luxgold-400 text-velvet-950 border border-sunshine-200 shadow transition cursor-pointer">
+              🎬 Clip 1
+            </button>
+            <button id="btn-clip-2" type="button" onclick="selectFinaleVideo(1, true)"
+              class="flex-1 py-1.5 rounded-full text-[11px] font-semibold bg-royal-800/80 text-luxgold-200 border border-luxgold-400/50 hover:bg-royal-500/40 transition cursor-pointer">
+              ✨ Clip 2
+            </button>
           </div>
           <div class="relative w-full rounded-xl overflow-hidden bg-black border border-luxgold-400/40 shadow-inner">
             <video id="finale-video-el" src="./video.mp4" controls playsinline preload="metadata" class="w-full max-h-60 rounded-xl bg-black object-contain"></video>
@@ -1747,6 +1757,38 @@
       toastTimer = setTimeout(() => box.classList.add('translate-y-24', 'opacity-0'), 2700);
     }
 
+    const FINALE_VIDEOS = [
+      { src: './video.mp4', label: 'Clip 1' },
+      { src: './video2.mp4', label: 'Clip 2' }
+    ];
+    let currentVideoIdx = 0;
+
+    function selectFinaleVideo(idx, autoPlay = false) {
+      const vid = document.getElementById('finale-video-el');
+      const status = document.getElementById('finale-video-status');
+      const btn1 = document.getElementById('btn-clip-1');
+      const btn2 = document.getElementById('btn-clip-2');
+      if (!vid || !FINALE_VIDEOS[idx]) return;
+      currentVideoIdx = idx;
+
+      const activeClass = 'flex-1 py-1.5 rounded-full text-[11px] font-bold bg-gradient-to-r from-hotpink-500 to-luxgold-400 text-velvet-950 border border-sunshine-200 shadow transition cursor-pointer';
+      const inactiveClass = 'flex-1 py-1.5 rounded-full text-[11px] font-semibold bg-royal-800/80 text-luxgold-200 border border-luxgold-400/50 hover:bg-royal-500/40 transition cursor-pointer';
+      if (btn1) btn1.className = idx === 0 ? activeClass : inactiveClass;
+      if (btn2) btn2.className = idx === 1 ? activeClass : inactiveClass;
+
+      const desiredSrc = FINALE_VIDEOS[idx].src;
+      if (vid.getAttribute('src') !== desiredSrc) {
+        vid.pause();
+        vid.setAttribute('src', desiredSrc);
+        vid.load();
+      }
+      if (status) status.textContent = `${FINALE_VIDEOS[idx].label} of 2 • Tap play`;
+      if (autoPlay) {
+        const p = vid.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      }
+    }
+
     function initFinaleVideo() {
       const vid = document.getElementById('finale-video-el');
       const status = document.getElementById('finale-video-status');
@@ -1754,18 +1796,19 @@
       vid.addEventListener('play', () => {
         if (voicePlaying) stopVoiceNote();
         if (isMusicPlaying) { resumeMusicAfterVideo = true; pauseMusic(); } else { resumeMusicAfterVideo = false; }
-        if (status) status.textContent = 'Playing...';
+        if (status) status.textContent = `Playing ${FINALE_VIDEOS[currentVideoIdx].label}...`;
       });
       vid.addEventListener('pause', () => {
-        if (!vid.ended && status) status.textContent = 'Paused';
+        if (!vid.ended && status) status.textContent = `${FINALE_VIDEOS[currentVideoIdx].label} paused`;
         if (!vid.ended && resumeMusicAfterVideo) { resumeMusicAfterVideo = false; startMusic(); }
       });
       vid.addEventListener('ended', () => {
-        if (status) status.textContent = 'Replay anytime 💕';
+        if (status) status.textContent = currentVideoIdx === 0 ? 'Done! Tap ✨ Clip 2 next' : 'Replay anytime 💕';
         if (resumeMusicAfterVideo) { resumeMusicAfterVideo = false; startMusic(); }
       });
       vid.addEventListener('error', () => {
-        if (status) status.textContent = 'Upload video.mp4 to GitHub';
+        const fname = FINALE_VIDEOS[currentVideoIdx].src.replace('./', '');
+        if (status) status.textContent = `Upload ${fname} to GitHub`;
       });
     }
     function stopFinaleVideo() {
