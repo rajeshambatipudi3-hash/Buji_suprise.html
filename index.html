@@ -75,7 +75,6 @@
       font-family: 'Poppins', sans-serif;
       overflow-x: hidden;
       user-select: none;
-      transition: background 0.55s ease, color 0.4s ease;
     }
 
     .pastel-orb {
@@ -85,7 +84,6 @@
       pointer-events: none;
       z-index: 0;
       animation: orbDrift 11s ease-in-out infinite alternate;
-      transition: opacity 0.4s ease;
     }
     @keyframes orbDrift {
       0% { transform: translate(0, 0) scale(1); opacity: 0.36; }
@@ -113,48 +111,13 @@
         inset 0 1px 0 rgba(254, 240, 138, 0.6);
     }
 
-    /* Soft Cream Pastel Envelope Card on Stage 1 */
-    .storybook-cream-card {
-      background:
-        radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.92) 0%, transparent 45%),
-        radial-gradient(circle at 82% 78%, rgba(255, 214, 232, 0.55) 0%, transparent 50%),
-        linear-gradient(170deg, #fffdf9 0%, #fdf5f7 52%, #f9eef4 100%);
-      color: #3d2438;
-      border: 2px solid rgba(255, 255, 255, 0.9);
-      box-shadow:
-        0 24px 55px -12px rgba(0, 0, 0, 0.72),
-        0 0 36px -6px rgba(255, 182, 213, 0.45),
-        inset 0 2px 0 rgba(255, 255, 255, 1);
-      position: relative;
-    }
-
     .storybook-dots {
       background-image:
-        radial-gradient(rgba(244, 154, 193, 0.45) 1.4px, transparent 1.4px),
-        radial-gradient(rgba(196, 181, 253, 0.45) 1.4px, transparent 1.4px),
-        radial-gradient(rgba(253, 224, 71, 0.42) 1.2px, transparent 1.2px);
+        radial-gradient(rgba(245, 196, 81, 0.26) 1.4px, transparent 1.4px),
+        radial-gradient(rgba(255, 79, 163, 0.26) 1.4px, transparent 1.4px),
+        radial-gradient(rgba(56, 189, 248, 0.22) 1.2px, transparent 1.2px);
       background-size: 38px 38px;
       background-position: 0 0, 19px 19px, 9px 28px;
-    }
-
-    .btn-open-surprise {
-      background: linear-gradient(180deg, #faf2fc 0%, #ecd4f2 52%, #dfb9ea 100%);
-      color: #6b345c;
-      border: 1.5px solid #e7b8f0;
-      box-shadow:
-        0 10px 22px -6px rgba(154, 88, 158, 0.38),
-        inset 0 2px 3px rgba(255, 255, 255, 0.95),
-        inset 0 -2px 4px rgba(183, 117, 193, 0.35);
-      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .btn-open-surprise:hover {
-      transform: translateY(-2px) scale(1.02);
-      box-shadow:
-        0 14px 28px -6px rgba(154, 88, 158, 0.5),
-        inset 0 2px 3px rgba(255, 255, 255, 1);
-    }
-    .btn-open-surprise:active {
-      transform: translateY(1px) scale(0.98);
     }
 
     .btn-coquette {
@@ -411,45 +374,42 @@
   </header>
 
   <main class="relative z-20 flex-1 w-full max-w-xl px-4 py-3 flex items-center justify-center">
-    <!-- STAGE 1: CREAM PASTEL STORYBOOK CARD -->
+    <!-- STAGE 1: ROYAL NAVY, GOLD & HOT PINK STORYBOOK CARD -->
     <section id="stage-1" class="stage active w-full flex-col items-center text-center">
-      <div class="storybook-cream-card w-full max-w-md rounded-3xl px-5 py-7 sm:px-8 sm:py-9 flex flex-col items-center overflow-hidden">
+      <div class="coquette-card w-full max-w-md rounded-3xl px-5 py-7 sm:px-8 sm:py-9 flex flex-col items-center overflow-hidden">
         <div class="storybook-dots absolute inset-0 pointer-events-none z-0"></div>
 
-        <!-- Top Handwritten Subtitle -->
-        <p class="relative z-10 font-script text-3xl sm:text-[34px] text-[#e14b7b] tracking-wide mb-0.5">
-          a little something <span class="text-[#dfa432] text-2xl">✦</span>
+        <p class="relative z-10 font-script text-3xl sm:text-[34px] text-hotpink-300 tracking-wide mb-0.5">
+          a little something <span class="text-luxgold-300 text-2xl">✦</span>
         </p>
 
-        <!-- Main Title -->
-        <h1 class="relative z-10 font-serif text-3xl sm:text-[38px] font-bold text-[#3b2135] leading-none">
+        <h1 class="relative z-10 font-serif text-3xl sm:text-[38px] font-bold text-white leading-none">
           There’s
         </h1>
-        <p class="relative z-10 font-script text-5xl sm:text-[58px] text-[#d9467a] leading-[1.06] mb-3">
+        <p class="relative z-10 font-script text-5xl sm:text-[58px] text-luxgold-300 leading-[1.06] mb-3 drop-shadow">
           something for you
         </p>
 
-        <!-- Artwork Container: Uses ./stage1_hero.png if uploaded to GitHub, else rich storybook SVG -->
         <div id="gift-box-wrap" class="animate-float relative z-10 w-full max-w-[345px] my-1 cursor-pointer select-none flex flex-col items-center" onclick="unwrapGift()">
           <img id="stage1-custom-art" src="./stage1_hero.png" alt="Birthday surprise envelope and bear for Buji"
             class="hidden w-full h-auto rounded-2xl object-contain"
             onload="this.classList.remove('hidden'); document.getElementById('stage1-fallback-svg').classList.add('hidden');"
             onerror="this.classList.add('hidden'); document.getElementById('stage1-fallback-svg').classList.remove('hidden');" />
 
-          <svg id="stage1-fallback-svg" viewBox="0 0 380 272" class="w-full h-auto overflow-visible drop-shadow-[0_14px_24px_rgba(120,72,96,0.2)]" xmlns="http://www.w3.org/2000/svg">
+          <svg id="stage1-fallback-svg" viewBox="0 0 380 272" class="w-full h-auto overflow-visible drop-shadow-[0_14px_24px_rgba(0,0,0,0.45)]" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="envBodyGrad" x1="92" y1="98" x2="288" y2="232" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#fff6e8"/>
-                <stop offset="55%" stop-color="#f5e1c3"/>
-                <stop offset="100%" stop-color="#e5c69c"/>
+                <stop offset="0%" stop-color="#1e3a8a"/>
+                <stop offset="55%" stop-color="#162a5c"/>
+                <stop offset="100%" stop-color="#0f1b3d"/>
               </linearGradient>
               <linearGradient id="envFlapGrad" x1="190" y1="145" x2="190" y2="232" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#faecd7"/>
-                <stop offset="100%" stop-color="#e3c296"/>
+                <stop offset="0%" stop-color="#2563eb"/>
+                <stop offset="100%" stop-color="#0f1b3d"/>
               </linearGradient>
               <linearGradient id="notePaperGrad" x1="120" y1="22" x2="260" y2="148" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#ffffff"/>
-                <stop offset="100%" stop-color="#fff7fa"/>
+                <stop offset="0%" stop-color="#12121e"/>
+                <stop offset="100%" stop-color="#0f1b3d"/>
               </linearGradient>
               <radialGradient id="bearFurGrad" cx="0.38" cy="0.32" r="0.68">
                 <stop offset="0%" stop-color="#f7c593"/>
@@ -457,81 +417,81 @@
                 <stop offset="100%" stop-color="#ab6229"/>
               </radialGradient>
               <radialGradient id="heartSealGrad" cx="0.35" cy="0.3" r="0.7">
-                <stop offset="0%" stop-color="#ffadc7"/>
-                <stop offset="55%" stop-color="#f25782"/>
-                <stop offset="100%" stop-color="#c22e56"/>
+                <stop offset="0%" stop-color="#ff99cc"/>
+                <stop offset="55%" stop-color="#ff4fa3"/>
+                <stop offset="100%" stop-color="#e11d74"/>
               </radialGradient>
-              <linearGradient id="lavenderBowGrad" x1="130" y1="145" x2="250" y2="225" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#ead6ff"/>
-                <stop offset="55%" stop-color="#cfa8f7"/>
-                <stop offset="100%" stop-color="#b180e8"/>
+              <linearGradient id="goldBowGrad" x1="130" y1="145" x2="250" y2="225" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fde047"/>
+                <stop offset="55%" stop-color="#f5c451"/>
+                <stop offset="100%" stop-color="#b48811"/>
               </linearGradient>
             </defs>
 
-            <ellipse cx="192" cy="242" rx="140" ry="13" fill="#b9869f" opacity="0.22"/>
-            <path d="M292 34 L294.5 41 L301.5 43.5 L294.5 46 L292 53 L289.5 46 L282.5 43.5 L289.5 41 Z" fill="#e6b64c"/>
-            <path d="M98 48 L100 53 L105 55 L100 57 L98 62 L96 57 L91 55 L96 53 Z" fill="#f48fb1"/>
+            <ellipse cx="192" cy="242" rx="140" ry="13" fill="#000000" opacity="0.45"/>
+            <path d="M292 34 L294.5 41 L301.5 43.5 L294.5 46 L292 53 L289.5 46 L282.5 43.5 L289.5 41 Z" fill="#fde047"/>
+            <path d="M98 48 L100 53 L105 55 L100 57 L98 62 L96 57 L91 55 L96 53 Z" fill="#ff4fa3"/>
 
             <!-- Envelope Back -->
-            <rect x="92" y="96" width="196" height="132" rx="14" fill="#e6c69b" stroke="#d5b082" stroke-width="1.5"/>
+            <rect x="92" y="96" width="196" height="132" rx="14" fill="#0f1b3d" stroke="#f5c451" stroke-width="1.8"/>
 
-            <!-- Polka-Dot Note Tucked Inside Envelope Opening -->
+            <!-- Note Card Tucked Inside Envelope Opening -->
             <g transform="rotate(-1.2 190 92)">
-              <rect x="118" y="22" width="144" height="122" rx="10" fill="url(#notePaperGrad)" stroke="#f2cade" stroke-width="1.6"/>
-              <circle cx="134" cy="38" r="2.2" fill="#f9a8d4"/><circle cx="156" cy="34" r="2" fill="#fde047"/>
-              <circle cx="182" cy="32" r="2.2" fill="#c4b5fd"/><circle cx="212" cy="34" r="2" fill="#f9a8d4"/>
-              <circle cx="242" cy="40" r="2.2" fill="#93c5fd"/><circle cx="132" cy="64" r="2" fill="#c4b5fd"/>
+              <rect x="118" y="22" width="144" height="122" rx="10" fill="url(#notePaperGrad)" stroke="#f5c451" stroke-width="1.6"/>
+              <circle cx="134" cy="38" r="2.2" fill="#ff4fa3"/><circle cx="156" cy="34" r="2" fill="#fde047"/>
+              <circle cx="182" cy="32" r="2.2" fill="#38bdf8"/><circle cx="212" cy="34" r="2" fill="#ff4fa3"/>
+              <circle cx="242" cy="40" r="2.2" fill="#38bdf8"/><circle cx="132" cy="64" r="2" fill="#f5c451"/>
               <circle cx="246" cy="66" r="2.2" fill="#fde047"/><circle cx="136" cy="90" r="2.2" fill="#fde047"/>
-              <circle cx="244" cy="92" r="2" fill="#f9a8d4"/>
-              <text x="190" y="52" text-anchor="middle" fill="#e0a836" font-size="12">✦</text>
-              <text x="190" y="70" text-anchor="middle" fill="#7c5c6b" font-family="'Playfair Display', serif" font-style="italic" font-size="14">for</text>
-              <text id="svg-recipient-text" x="190" y="102" text-anchor="middle" fill="#d9467a" font-family="'Great Vibes', cursive" font-size="35">Buji</text>
-              <text x="190" y="118" text-anchor="middle" fill="#e598b5" font-size="10" letter-spacing="3">✦ ♥ ✦</text>
+              <circle cx="244" cy="92" r="2" fill="#ff4fa3"/>
+              <text x="190" y="52" text-anchor="middle" fill="#fde047" font-size="12">✦</text>
+              <text x="190" y="70" text-anchor="middle" fill="#7dd3fc" font-family="'Playfair Display', serif" font-style="italic" font-size="14">for</text>
+              <text id="svg-recipient-text" x="190" y="102" text-anchor="middle" fill="#f5c451" font-family="'Great Vibes', cursive" font-size="35">Buji</text>
+              <text x="190" y="118" text-anchor="middle" fill="#ff99cc" font-size="10" letter-spacing="3">✦ ♥ ✦</text>
             </g>
 
             <!-- Envelope Front Pocket -->
-            <path d="M92 104 L190 172 L92 224 Z" fill="url(#envBodyGrad)" stroke="#d9b78c" stroke-width="1.4"/>
-            <path d="M288 104 L190 172 L288 224 Z" fill="url(#envBodyGrad)" stroke="#d9b78c" stroke-width="1.4"/>
-            <path d="M92 224 Q190 148 288 224 Q286 232 276 232 L104 232 Q94 232 92 224 Z" fill="url(#envFlapGrad)" stroke="#d4af80" stroke-width="1.6"/>
+            <path d="M92 104 L190 172 L92 224 Z" fill="url(#envBodyGrad)" stroke="#f5c451" stroke-width="1.5"/>
+            <path d="M288 104 L190 172 L288 224 Z" fill="url(#envBodyGrad)" stroke="#f5c451" stroke-width="1.5"/>
+            <path d="M92 224 Q190 148 288 224 Q286 232 276 232 L104 232 Q94 232 92 224 Z" fill="url(#envFlapGrad)" stroke="#f5c451" stroke-width="1.8"/>
 
-            <!-- Lavender Sprigs -->
-            <g stroke="#6c8f6e" stroke-width="1.8" stroke-linecap="round">
+            <!-- Golden Accents Above Seal -->
+            <g stroke="#fde047" stroke-width="1.8" stroke-linecap="round">
               <path d="M188 164 L172 126"/>
               <path d="M191 164 L190 120"/>
               <path d="M194 164 L208 128"/>
             </g>
-            <g fill="#a855f7">
+            <g fill="#ff4fa3">
               <circle cx="172" cy="126" r="3"/><circle cx="175" cy="133" r="2.8"/><circle cx="178" cy="140" r="2.6"/>
               <circle cx="190" cy="120" r="3.2"/><circle cx="190" cy="128" r="3"/><circle cx="190" cy="136" r="2.8"/>
               <circle cx="208" cy="128" r="3"/><circle cx="205" cy="135" r="2.8"/><circle cx="202" cy="142" r="2.6"/>
             </g>
 
-            <!-- Lavender Bow & Ribbons -->
-            <path d="M186 172 L152 226 L163 228 L190 178 Z" fill="url(#lavenderBowGrad)" stroke="#9333ea" stroke-width="1.1"/>
-            <path d="M194 172 L228 226 L217 228 L190 178 Z" fill="url(#lavenderBowGrad)" stroke="#9333ea" stroke-width="1.1"/>
-            <path d="M188 168 C162 146 134 156 144 176 C152 190 178 178 188 170 Z" fill="url(#lavenderBowGrad)" stroke="#9333ea" stroke-width="1.3"/>
-            <path d="M192 168 C218 146 246 156 236 176 C228 190 202 178 192 170 Z" fill="url(#lavenderBowGrad)" stroke="#9333ea" stroke-width="1.3"/>
+            <!-- Gold Satin Bow & Ribbons -->
+            <path d="M186 172 L152 226 L163 228 L190 178 Z" fill="url(#goldBowGrad)" stroke="#fde047" stroke-width="1.1"/>
+            <path d="M194 172 L228 226 L217 228 L190 178 Z" fill="url(#goldBowGrad)" stroke="#fde047" stroke-width="1.1"/>
+            <path d="M188 168 C162 146 134 156 144 176 C152 190 178 178 188 170 Z" fill="url(#goldBowGrad)" stroke="#fde047" stroke-width="1.3"/>
+            <path d="M192 168 C218 146 246 156 236 176 C228 190 202 178 192 170 Z" fill="url(#goldBowGrad)" stroke="#fde047" stroke-width="1.3"/>
 
-            <!-- Glossy Pink Heart Seal -->
+            <!-- Glossy Hot-Pink Heart Seal -->
             <g transform="translate(190, 170)">
-              <circle r="19" fill="#f9a8d4" stroke="#f472b6" stroke-width="1.5"/>
-              <path d="M0 11 C0 11 -12 2 -12 -5 C-12 -9.5 -8.5 -12.5 -4.5 -12.5 C-2 -12.5 -0.6 -11 0 -9.4 C0.6 -11 2 -12.5 4.5 -12.5 C8.5 -12.5 12 -9.5 12 -5 C12 2 0 11 0 11 Z" fill="url(#heartSealGrad)" stroke="#ffe4e6" stroke-width="1.2"/>
+              <circle r="19" fill="#162a5c" stroke="#f5c451" stroke-width="1.6"/>
+              <path d="M0 11 C0 11 -12 2 -12 -5 C-12 -9.5 -8.5 -12.5 -4.5 -12.5 C-2 -12.5 -0.6 -11 0 -9.4 C0.6 -11 2 -12.5 4.5 -12.5 C8.5 -12.5 12 -9.5 12 -5 C12 2 0 11 0 11 Z" fill="url(#heartSealGrad)" stroke="#fef08a" stroke-width="1.2"/>
               <ellipse cx="-5" cy="-6" rx="2.5" ry="1.4" transform="rotate(-25 -5 -6)" fill="#ffffff" opacity="0.75"/>
             </g>
 
             <!-- Shaded Bear Holding Gift on Left -->
             <g transform="translate(18, 96)">
-              <polygon points="48,4 32,36 64,36" fill="#fbcfe8" stroke="#db2777" stroke-width="1.5"/>
-              <line x1="39" y1="22" x2="57" y2="22" stroke="#f472b6" stroke-width="3"/>
-              <line x1="35" y1="30" x2="61" y2="30" stroke="#fde047" stroke-width="3"/>
-              <circle cx="48" cy="4" r="5" fill="#fde047" stroke="#f59e0b" stroke-width="1.2"/>
+              <polygon points="48,4 32,36 64,36" fill="#ff4fa3" stroke="#f5c451" stroke-width="1.5"/>
+              <line x1="39" y1="22" x2="57" y2="22" stroke="#fde047" stroke-width="3"/>
+              <line x1="35" y1="30" x2="61" y2="30" stroke="#38bdf8" stroke-width="3"/>
+              <circle cx="48" cy="4" r="5" fill="#fde047" stroke="#f5c451" stroke-width="1.2"/>
               <circle cx="26" cy="42" r="11" fill="url(#bearFurGrad)" stroke="#9a5b2c" stroke-width="1.5"/>
               <circle cx="26" cy="42" r="6" fill="#f7cfa8"/>
               <circle cx="70" cy="42" r="11" fill="url(#bearFurGrad)" stroke="#9a5b2c" stroke-width="1.5"/>
               <circle cx="70" cy="42" r="6" fill="#f7cfa8"/>
               <circle cx="48" cy="56" r="26" fill="url(#bearFurGrad)" stroke="#9a5b2c" stroke-width="1.6"/>
-              <circle cx="33" cy="60" r="4.5" fill="#fda4af" opacity="0.65"/>
-              <circle cx="63" cy="60" r="4.5" fill="#fda4af" opacity="0.65"/>
+              <circle cx="33" cy="60" r="4.5" fill="#ff69b4" opacity="0.65"/>
+              <circle cx="63" cy="60" r="4.5" fill="#ff69b4" opacity="0.65"/>
               <circle cx="38" cy="52" r="3" fill="#2d1a10"/>
               <circle cx="39" cy="51" r="1" fill="#ffffff"/>
               <circle cx="58" cy="52" r="3" fill="#2d1a10"/>
@@ -541,39 +501,39 @@
               <path d="M44 63 Q48 67 52 63" stroke="#5c3317" stroke-width="1.6" fill="none" stroke-linecap="round"/>
               <ellipse cx="48" cy="104" rx="23" ry="26" fill="url(#bearFurGrad)" stroke="#9a5b2c" stroke-width="1.6"/>
               <ellipse cx="48" cy="106" rx="13" ry="16" fill="#f7cfa8"/>
-              <rect x="44" y="84" width="34" height="30" rx="5" fill="#fbcfe8" stroke="#db2777" stroke-width="1.6"/>
-              <rect x="42" y="80" width="38" height="7" rx="3" fill="#f9a8d4" stroke="#db2777" stroke-width="1.4"/>
-              <line x1="61" y1="80" x2="61" y2="114" stroke="#e11d48" stroke-width="3"/>
-              <line x1="44" y1="99" x2="78" y2="99" stroke="#e11d48" stroke-width="3"/>
+              <rect x="44" y="84" width="34" height="30" rx="5" fill="#162a5c" stroke="#f5c451" stroke-width="1.6"/>
+              <rect x="42" y="80" width="38" height="7" rx="3" fill="#2563eb" stroke="#f5c451" stroke-width="1.4"/>
+              <line x1="61" y1="80" x2="61" y2="114" stroke="#ff4fa3" stroke-width="3"/>
+              <line x1="44" y1="99" x2="78" y2="99" stroke="#fde047" stroke-width="3"/>
               <circle cx="42" cy="98" r="7" fill="url(#bearFurGrad)" stroke="#9a5b2c" stroke-width="1.4"/>
             </g>
 
             <!-- Cute Bunny on Right -->
             <g transform="translate(274, 134)">
-              <ellipse cx="22" cy="22" rx="6" ry="19" transform="rotate(-10 22 22)" fill="#fffaf5" stroke="#d8c3b8" stroke-width="1.5"/>
-              <ellipse cx="22" cy="22" rx="2.8" ry="13" transform="rotate(-10 22 22)" fill="#fbcfe8"/>
-              <ellipse cx="38" cy="22" rx="6" ry="19" transform="rotate(12 38 22)" fill="#fffaf5" stroke="#d8c3b8" stroke-width="1.5"/>
-              <ellipse cx="38" cy="22" rx="2.8" ry="13" transform="rotate(12 38 22)" fill="#fbcfe8"/>
-              <circle cx="30" cy="52" r="19" fill="#fffaf5" stroke="#d8c3b8" stroke-width="1.5"/>
-              <circle cx="21" cy="55" r="3.5" fill="#fda4af" opacity="0.6"/>
-              <circle cx="39" cy="55" r="3.5" fill="#fda4af" opacity="0.6"/>
-              <circle cx="24" cy="49" r="2.3" fill="#3b2336"/>
-              <circle cx="36" cy="49" r="2.3" fill="#3b2336"/>
-              <circle cx="30" cy="53.5" r="2.2" fill="#f472b6"/>
-              <ellipse cx="30" cy="79" rx="15" ry="16" fill="#fffaf5" stroke="#d8c3b8" stroke-width="1.5"/>
+              <ellipse cx="22" cy="22" rx="6" ry="19" transform="rotate(-10 22 22)" fill="#fff8eb" stroke="#f5c451" stroke-width="1.5"/>
+              <ellipse cx="22" cy="22" rx="2.8" ry="13" transform="rotate(-10 22 22)" fill="#ff99cc"/>
+              <ellipse cx="38" cy="22" rx="6" ry="19" transform="rotate(12 38 22)" fill="#fff8eb" stroke="#f5c451" stroke-width="1.5"/>
+              <ellipse cx="38" cy="22" rx="2.8" ry="13" transform="rotate(12 38 22)" fill="#ff99cc"/>
+              <circle cx="30" cy="52" r="19" fill="#fff8eb" stroke="#f5c451" stroke-width="1.5"/>
+              <circle cx="21" cy="55" r="3.5" fill="#ff69b4" opacity="0.6"/>
+              <circle cx="39" cy="55" r="3.5" fill="#ff69b4" opacity="0.6"/>
+              <circle cx="24" cy="49" r="2.3" fill="#0b0b12"/>
+              <circle cx="36" cy="49" r="2.3" fill="#0b0b12"/>
+              <circle cx="30" cy="53.5" r="2.2" fill="#ff4fa3"/>
+              <ellipse cx="30" cy="79" rx="15" ry="16" fill="#fff8eb" stroke="#f5c451" stroke-width="1.5"/>
             </g>
           </svg>
         </div>
 
-        <p class="relative z-10 text-xs text-[#7c556a] font-serif italic mt-1 mb-3">
+        <p class="relative z-10 text-xs text-luxgold-200 font-serif italic mt-1 mb-3">
           From <span data-sender>Rajesh</span> with love 💕
         </p>
 
         <button type="button" onclick="unwrapGift()"
-          class="btn-open-surprise relative z-10 w-full max-w-[270px] py-3 px-7 rounded-full font-serif italic font-semibold text-base sm:text-lg flex items-center justify-center gap-2.5 cursor-pointer">
-          <span class="text-[#d9467a] text-sm">♥</span>
+          class="btn-coquette relative z-10 w-full max-w-[270px] py-3 px-7 rounded-full font-serif italic font-bold text-base sm:text-lg flex items-center justify-center gap-2.5 cursor-pointer">
+          <span class="text-[#0b0b12] text-sm">♥</span>
           <span>Open your surprise</span>
-          <span class="text-[#d99b26] text-sm">✦</span>
+          <span class="text-[#0b0b12] text-sm">✦</span>
         </button>
       </div>
     </section>
@@ -1857,7 +1817,7 @@
           fxCtx.rotate((p.rot * Math.PI) / 180); fxCtx.fillStyle = p.color;
           if (p.mode === 'heart') drawHeart(fxCtx, p.size);
           else if (p.mode === 'star') drawStar(fxCtx, p.size);
-          else if (p.mode === 'spark') { fxCtx.beginPath(); fx.arc(0, 0, p.size, 0, Math.PI * 2); fxCtx.fill(); }
+          else if (p.mode === 'spark') { fxCtx.beginPath(); fxCtx.arc(0, 0, p.size, 0, Math.PI * 2); fxCtx.fill(); }
           else drawPetal(fxCtx, p.size);
         }
         fxCtx.restore();
