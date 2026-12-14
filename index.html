@@ -248,6 +248,31 @@
       animation: lanternFloat 6.2s ease-out forwards;
     }
 
+    /* Stage 16 Red Carpet & Opening Frame */
+    .red-carpet-runner {
+      background: linear-gradient(180deg, #991b1b 0%, #dc2626 45%, #7f1d1d 100%);
+      box-shadow: 0 0 28px rgba(220, 38, 38, 0.55), inset 0 0 12px rgba(253, 224, 71, 0.35);
+    }
+    .carpet-door-left, .carpet-door-right {
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+    .carpet-frame-opened .carpet-door-left {
+      transform: translateX(-102%);
+      opacity: 0.15;
+    }
+    .carpet-frame-opened .carpet-door-right {
+      transform: translateX(102%);
+      opacity: 0.15;
+    }
+    @keyframes carpetPopIn {
+      0% { transform: scale(0.35) translateY(18px); opacity: 0; }
+      70% { transform: scale(1.12) translateY(-3px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .carpet-popup {
+      animation: carpetPopIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
     #ambient-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
     #fx-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 45; }
 
@@ -464,7 +489,7 @@
       </div>
     </section>
 
-    <!-- STAGE 4: STEP-BY-STEP CAKE & ONE-BY-ONE CANDLES -->
+    <!-- STAGE 4 -->
     <section id="stage-4" class="stage w-full flex-col items-center text-center">
       <div class="coquette-card w-full max-w-md rounded-3xl p-7 sm:p-9 flex flex-col items-center relative overflow-hidden">
         <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-sunshine-300 mb-1">Royal Celebration</p>
@@ -477,11 +502,9 @@
 
         <div id="cake-wrapper" onclick="handleCakeTap()" class="relative cursor-pointer my-1 transition-transform hover:scale-[1.02] active:scale-[0.98]">
           <svg width="232" height="224" viewBox="0 0 230 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Platter / Stand (Always visible) -->
             <ellipse cx="115" cy="202" rx="94" ry="12" fill="#000000" opacity="0.5"/>
             <ellipse cx="115" cy="198" rx="88" ry="9" fill="#F5C451" stroke="#FDE047" stroke-width="2"/>
 
-            <!-- Tier 1: Bottom Tier -->
             <g id="cake-tier-1" class="opacity-0 transition-all duration-500">
               <rect x="38" y="146" width="154" height="50" rx="10" fill="#FF4FA3" stroke="#F5C451" stroke-width="2"/>
               <rect x="38" y="182" width="154" height="10" fill="#162A5C"/>
@@ -490,7 +513,6 @@
               <circle cx="115" cy="176" r="3" fill="#FDE047"/><circle cx="146" cy="176" r="3" fill="#FDE047"/><circle cx="174" cy="176" r="3" fill="#FDE047"/>
             </g>
 
-            <!-- Tier 2: Middle Tier -->
             <g id="cake-tier-2" class="opacity-0 transition-all duration-500">
               <rect x="56" y="102" width="118" height="46" rx="9" fill="#FF85B3" stroke="#F5C451" stroke-width="2"/>
               <rect x="56" y="136" width="118" height="8" fill="#2563EB"/>
@@ -500,13 +522,11 @@
               <circle cx="115" cy="129" r="3" fill="#0B0B12"/>
             </g>
 
-            <!-- Tier 3: Top Tier -->
             <g id="cake-tier-3" class="opacity-0 transition-all duration-500">
               <rect x="76" y="66" width="78" height="38" rx="8" fill="#FF4FA3" stroke="#F5C451" stroke-width="2"/>
               <path d="M76 76 Q86 85 96 76 T116 76 T136 76 T154 76 L154 68 L76 68 Z" fill="#38BDF8"/>
             </g>
 
-            <!-- Candle 1 (Left) -->
             <g id="cake-candle-1" class="opacity-0 transition-opacity duration-300">
               <rect x="96" y="34" width="7" height="32" rx="3" fill="#38BDF8" stroke="#FDE047" stroke-width="1.2"/>
               <g id="cake-flame-1" class="opacity-0 transition-opacity duration-300">
@@ -514,7 +534,6 @@
               </g>
             </g>
 
-            <!-- Candle 2 (Center) -->
             <g id="cake-candle-2" class="opacity-0 transition-opacity duration-300">
               <rect x="111.5" y="28" width="7" height="38" rx="3" fill="#F5C451" stroke="#FFFFFF" stroke-width="1.2"/>
               <g id="cake-flame-2" class="opacity-0 transition-opacity duration-300">
@@ -523,7 +542,6 @@
               </g>
             </g>
 
-            <!-- Candle 3 (Right - Final Candle) -->
             <g id="cake-candle-3" class="opacity-0 transition-opacity duration-300">
               <rect x="127" y="34" width="7" height="32" rx="3" fill="#FF4FA3" stroke="#FDE047" stroke-width="1.2"/>
               <g id="cake-flame-3" class="opacity-0 transition-opacity duration-300">
@@ -793,7 +811,7 @@
             <p class="text-[11px] italic text-luxgold-200 mt-2 text-center font-serif">"A sweet birthday wish just for you, <span data-recipient>Buji</span> 💕"</p>
           </div>
         </div>
-        <button id="btn-letter-next" type="button" onclick="goToStage(15)" class="hidden btn-coquette mt-4 px-8 py-3 rounded-full font-bold text-sm sm:text-base cursor-pointer">Wish Lanterns &amp; Grand Finale 🏮</button>
+        <button id="btn-letter-next" type="button" onclick="goToStage(15)" class="hidden btn-coquette mt-4 px-8 py-3 rounded-full font-bold text-sm sm:text-base cursor-pointer">Wish Lanterns &amp; Reels 🏮</button>
       </div>
     </section>
 
@@ -852,11 +870,92 @@
           </div>
         </div>
         <p id="finale-reply" class="text-hotpink-300 text-xs sm:text-sm italic font-serif mb-4 min-h-[20px]">Forever &amp; always yours, <span data-sender>Rajesh</span> 💕</p>
-        <div class="flex flex-col sm:flex-row items-center gap-2.5 w-full justify-center mb-2">
+        <div class="flex flex-col sm:flex-row items-center gap-2.5 w-full justify-center mb-3">
           <button type="button" onclick="sendKissShower()" class="btn-coquette w-full sm:w-auto px-6 py-3 rounded-full font-bold text-sm cursor-pointer">Send <span data-sender>Rajesh</span> a Kiss 💋</button>
           <button type="button" onclick="launchFireworksShow()" class="w-full sm:w-auto px-5 py-3 rounded-full font-semibold text-sm text-sunshine-300 bg-royal-800 border border-luxgold-400 hover:bg-royal-500/40 transition cursor-pointer">Fireworks 🎆</button>
         </div>
+        <button type="button" onclick="goToStage(16)" class="btn-coquette w-full sm:w-auto px-7 py-2.5 rounded-full font-bold text-xs sm:text-sm cursor-pointer mb-2">
+          Red Carpet Grand Finale ✨🥂
+        </button>
         <button type="button" onclick="replaySurprise()" class="text-xs text-royal-300 hover:text-luxgold-300 underline underline-offset-4 mt-1 cursor-pointer">Replay from the Beginning ↺</button>
+      </div>
+    </section>
+
+    <!-- STAGE 16: RED CARPET OPENING FRAME, POP-UP STARS & BALLOONS + CHEERS -->
+    <section id="stage-16" class="stage w-full flex-col items-center text-center">
+      <div class="coquette-card w-full max-w-md rounded-3xl p-6 sm:p-8 flex flex-col items-center relative overflow-hidden">
+        <span class="inline-block px-4 py-1 rounded-full bg-red-950/90 border border-luxgold-400 text-sunshine-300 text-[11px] font-semibold tracking-[0.18em] uppercase mb-2">
+          🥂 Red Carpet Finale ✨
+        </span>
+
+        <h1 class="font-script text-4xl sm:text-5xl text-luxgold-300 leading-tight mb-1">
+          Cheers &amp; Happiest Birthday to You, My Dear <span data-recipient>Buji</span>!
+        </h1>
+        <p class="text-hotpink-200 text-sm sm:text-base mt-1 mb-4">
+          🎂🍻✨🎈🌟😍🎉🥂🍺❤️😘🎊
+        </p>
+
+        <!-- Red Carpet & Opening Frame Container -->
+        <div id="carpet-stage-box" onclick="openCarpetFrame(event)"
+          class="relative w-full rounded-2xl border-2 border-luxgold-400 bg-gradient-to-b from-[#1e0b16] via-[#2b0914] to-[#0b0b12] p-4 mb-4 overflow-hidden cursor-pointer shadow-[0_18px_45px_-10px_rgba(225,29,116,0.45)]">
+
+          <!-- Pop-Up Stars & Balloons Around Frame -->
+          <div id="carpet-popups-layer" class="relative w-full h-72 flex items-center justify-center">
+            <button type="button" onclick="popCarpetBadge(event, '🌟')" style="animation-delay: 0.05s;"
+              class="carpet-popup absolute top-1 left-2 z-20 text-2xl sm:text-3xl hover:scale-125 transition cursor-pointer" title="Pop star">🌟</button>
+            <button type="button" onclick="popCarpetBadge(event, '🎈')" style="animation-delay: 0.15s;"
+              class="carpet-popup absolute top-0 left-1/4 z-20 text-2xl sm:text-3xl hover:scale-125 transition cursor-pointer" title="Pop balloon">🎈</button>
+            <button type="button" onclick="popCarpetBadge(event, '✨')" style="animation-delay: 0.25s;"
+              class="carpet-popup absolute top-0 right-1/4 z-20 text-2xl sm:text-3xl hover:scale-125 transition cursor-pointer" title="Pop sparkle">✨</button>
+            <button type="button" onclick="popCarpetBadge(event, '🎈')" style="animation-delay: 0.35s;"
+              class="carpet-popup absolute top-1 right-2 z-20 text-2xl sm:text-3xl hover:scale-125 transition cursor-pointer" title="Pop balloon">🎈</button>
+            <button type="button" onclick="popCarpetBadge(event, '⭐')" style="animation-delay: 0.45s;"
+              class="carpet-popup absolute bottom-3 left-2 z-20 text-2xl hover:scale-125 transition cursor-pointer" title="Pop star">⭐</button>
+            <button type="button" onclick="popCarpetBadge(event, '🎉')" style="animation-delay: 0.55s;"
+              class="carpet-popup absolute bottom-3 right-2 z-20 text-2xl hover:scale-125 transition cursor-pointer" title="Pop party">🎉</button>
+
+            <!-- Red Carpet Runner Behind Frame -->
+            <div class="red-carpet-runner absolute inset-x-10 sm:inset-x-14 top-6 bottom-0 rounded-t-2xl border-x-2 border-t-2 border-luxgold-400/80 opacity-90 pointer-events-none"></div>
+
+            <!-- Middle Opening Frame with Your Photo -->
+            <div class="keepsake-protected keepsake-guard-target relative z-10 w-48 sm:w-56 h-56 sm:h-60 rounded-xl overflow-hidden border-2 border-sunshine-300 bg-velvet-950 shadow-2xl flex items-center justify-center">
+              <img id="carpet-photo-img" src="./photo1.jpg" alt="My dear Buji on the red carpet"
+                onerror="handlePhotoFallback(this, 'sunset')"
+                class="w-full h-full object-cover block" />
+
+              <!-- Left & Right Opening Frame Doors -->
+              <div class="carpet-door-left absolute inset-y-0 left-0 w-1/2 bg-gradient-to-br from-red-800 via-red-900 to-velvet-950 border-r border-luxgold-400 flex items-center justify-end pr-1.5 pointer-events-none">
+                <span class="text-luxgold-300 text-xs font-bold">✦</span>
+              </div>
+              <div class="carpet-door-right absolute inset-y-0 right-0 w-1/2 bg-gradient-to-bl from-red-800 via-red-900 to-velvet-950 border-l border-luxgold-400 flex items-center justify-start pl-1.5 pointer-events-none">
+                <span class="text-luxgold-300 text-xs font-bold">✦</span>
+              </div>
+            </div>
+          </div>
+
+          <p id="carpet-frame-hint" class="relative z-10 text-[11px] text-sunshine-200 font-medium mt-2">
+            Tap the middle frame to swing open your photo &amp; pop stars &amp; balloons ✨
+          </p>
+        </div>
+
+        <p id="cheers-message" class="font-serif italic text-hotpink-200 text-xs sm:text-sm mb-4 min-h-[22px]">
+          Cheers to my dear <span data-recipient>Buji</span> — forever loved by <span data-sender>Rajesh</span> 🥂❤️
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center gap-2.5 w-full justify-center mb-2">
+          <button type="button" onclick="triggerCheersCelebration()"
+            class="btn-coquette w-full sm:w-auto px-7 py-3 rounded-full font-bold text-sm cursor-pointer">
+            Cheers, My Dear Buji! 🍻🥂
+          </button>
+          <button type="button" onclick="launchFireworksShow()"
+            class="w-full sm:w-auto px-5 py-3 rounded-full font-semibold text-sm text-sunshine-300 bg-royal-800 border border-luxgold-400 hover:bg-royal-500/40 transition cursor-pointer">
+            Grand Fireworks 🎆
+          </button>
+        </div>
+
+        <button type="button" onclick="replaySurprise()" class="text-xs text-royal-300 hover:text-luxgold-300 underline underline-offset-4 mt-1 cursor-pointer">
+          Replay from the Beginning ↺
+        </button>
       </div>
     </section>
   </main>
@@ -1048,10 +1147,11 @@
 
   <script>
     const KEEPSAKE = JSON.parse(document.getElementById('embedded-keepsake-data').textContent);
-    const TOTAL_STAGES = 15;
+    const TOTAL_STAGES = 16;
     let currentStage = 1, cakeStep = 0, wishMade = false, poppedCount = 0;
     let jarNoteIdx = -1, quizIdx = 0, currentPhotoIdx = 0, slideshowTimer = null;
     let couponsInitialized = false, voicePlaying = false, voiceFallbackTimer = null, resumeMusicAfterVoice = false; let resumeMusicAfterVideo = false; let isSlideshowMusicPlaying = false, resumeMusicAfterSlideshow = false, activeSlideshowPart = 1;
+    let carpetFrameOpened = false;
 
     const SECRET_COMPLIMENTS = [
       "Certified Princess 👑", "Prettiest smile in the world 💕", "Rajesh's favourite person 🎀",
@@ -1138,6 +1238,10 @@
       document.title = `Happy Birthday, Princess ${KEEPSAKE.recipient} 🎀`;
       document.querySelectorAll('[data-recipient]').forEach(el => { el.textContent = KEEPSAKE.recipient; });
       document.querySelectorAll('[data-sender]').forEach(el => { el.textContent = KEEPSAKE.sender; });
+      const carpetImg = document.getElementById('carpet-photo-img');
+      if (carpetImg && KEEPSAKE.memories && KEEPSAKE.memories[0] && KEEPSAKE.memories[0].url) {
+        carpetImg.src = KEEPSAKE.memories[0].url;
+      }
       renderLetterText();
     }
 
@@ -1598,6 +1702,7 @@
       else if (num === 13) initScratchCoupons();
       else if (num === 14) renderLetterText();
       else if (num === 15) { playHarpChime(); spawnConfettiShower(45); }
+      else if (num === 16) { playHarpChime(); spawnConfettiShower(55); }
     }
 
     let unwrapping = false;
@@ -1651,7 +1756,6 @@
       showToast(`Long live Princess ${KEEPSAKE.recipient}! 👑💕`);
     }
 
-    /* Step-by-step cake build (tiers 1-3 + candles 1-3 lit one by one) */
     function syncCakeUI() {
       const t1 = document.getElementById('cake-tier-1');
       const t2 = document.getElementById('cake-tier-2');
@@ -2141,8 +2245,53 @@
       for (let i = 0; i < 6; i++) { setTimeout(() => { spawnBurst(window.innerWidth * (0.18 + Math.random() * 0.64), window.innerHeight * (0.15 + Math.random() * 0.38), 40, 'spark'); playSoftPop(); }, i * 300); }
       showToast(`Happy Birthday, Princess ${KEEPSAKE.recipient}! 🎆🎀`);
     }
+
+    function openCarpetFrame(e) {
+      const box = document.getElementById('carpet-stage-box');
+      const hint = document.getElementById('carpet-frame-hint');
+      if (box) box.classList.add('carpet-frame-opened');
+      if (hint) hint.textContent = 'Frame opened! Tap stars & balloons or hit Cheers below 🥂✨';
+      if (!carpetFrameOpened) {
+        carpetFrameOpened = true;
+        playHarpChime();
+        spawnConfettiShower(45);
+      }
+      const x = e && e.clientX ? e.clientX : window.innerWidth * 0.5;
+      const y = e && e.clientY ? e.clientY : window.innerHeight * 0.5;
+      spawnBurst(x, y, 28, 'mixed');
+    }
+
+    function popCarpetBadge(e, emoji) {
+      if (e) e.stopPropagation();
+      playSoftPop();
+      const x = e && e.clientX ? e.clientX : window.innerWidth * 0.5;
+      const y = e && e.clientY ? e.clientY : window.innerHeight * 0.4;
+      spawnBurst(x, y, 18, 'mixed');
+      showToast(`Popped ${emoji} for ${KEEPSAKE.recipient}! ✨`);
+    }
+
+    function triggerCheersCelebration() {
+      openCarpetFrame();
+      playHarpChime();
+      spawnConfettiShower(70);
+      for (let i = 0; i < 4; i++) {
+        setTimeout(() => {
+          spawnBurst(window.innerWidth * (0.2 + Math.random() * 0.6), window.innerHeight * (0.2 + Math.random() * 0.35), 32, 'spark');
+        }, i * 240);
+      }
+      const cheersEl = document.getElementById('cheers-message');
+      if (cheersEl) {
+        cheersEl.textContent = `Cheers & happiest birthday to you, my dear ${KEEPSAKE.recipient}! 🎂🍻✨🎈🌟😍🎉🥂🍺❤️😘🎊`;
+      }
+      showToast(`Cheers to my dear ${KEEPSAKE.recipient}! 🥂🍻`);
+    }
+
     function replaySurprise() {
-      cakeStep = 0; wishMade = false;
+      cakeStep = 0; wishMade = false; carpetFrameOpened = false;
+      const box = document.getElementById('carpet-stage-box');
+      if (box) box.classList.remove('carpet-frame-opened');
+      const hint = document.getElementById('carpet-frame-hint');
+      if (hint) hint.textContent = 'Tap the middle frame to swing open your photo & pop stars & balloons ✨';
       syncCakeUI();
       poppedCount = 0; document.getElementById('balloons-grid').innerHTML = ''; couponsInitialized = false;
       document.getElementById('envelope-box').classList.remove('envelope-open');
@@ -2180,13 +2329,13 @@
           const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
           canvas.getContext('2d').drawImage(img, 0, 0, w, h);
           KEEPSAKE.memories[idx].url = canvas.toDataURL('image/jpeg', 0.78);
-          openPersonaliseDrawer(); renderPolaroid(); showToast(`Photo #${idx + 1} compressed & embedded! 📸`);
+          openPersonaliseDrawer(); renderPolaroid(); syncNames(); showToast(`Photo #${idx + 1} compressed & embedded! 📸`);
         };
         img.src = e.target.result;
       };
       reader.readAsDataURL(file);
     }
-    function handlePersonalisePhotoURL(val, idx) { const trimmed = val.trim(); if (trimmed && trimmed !== '(Compressed Device Photo Embedded)') { KEEPSAKE.memories[idx].url = trimmed; renderPolaroid(); } }
+    function handlePersonalisePhotoURL(val, idx) { const trimmed = val.trim(); if (trimmed && trimmed !== '(Compressed Device Photo Embedded)') { KEEPSAKE.memories[idx].url = trimmed; renderPolaroid(); syncNames(); } }
     function handleCustomMP3(event) {
       const file = event.target.files && event.target.files[0]; if (!file) return;
       const reader = new FileReader();
