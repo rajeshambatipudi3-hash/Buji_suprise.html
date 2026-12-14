@@ -78,26 +78,6 @@
       transition: background 0.55s ease, color 0.4s ease;
     }
 
-    /* Full-screen warm cream pastel theme when on Stage 1 (matches video) */
-    body.stage-1-pastel {
-      background: radial-gradient(circle at 50% 35%, #fffdf9 0%, #fdf3f6 55%, #f7eaf2 100%);
-      color: #3d2438;
-    }
-    body.stage-1-pastel .pastel-orb {
-      opacity: 0 !important;
-    }
-    body.stage-1-pastel #music-pill {
-      background: rgba(255, 250, 252, 0.9);
-      border-color: rgba(232, 165, 198, 0.75);
-      box-shadow: 0 6px 18px rgba(180, 110, 145, 0.16);
-    }
-    body.stage-1-pastel #track-name {
-      color: #7c3f63;
-    }
-    body.stage-1-pastel footer {
-      color: rgba(124, 63, 99, 0.7);
-    }
-
     .pastel-orb {
       position: fixed;
       border-radius: 50%;
@@ -133,22 +113,45 @@
         inset 0 1px 0 rgba(254, 240, 138, 0.6);
     }
 
-    /* Storybook Pill Button matching video */
-    .btn-open-surprise {
-      background: linear-gradient(180deg, #f9effa 0%, #edd3f2 52%, #dfb9e8 100%);
-      color: #5b2c4e;
-      border: 1.5px solid #e4b6eb;
+    /* Soft Cream Pastel Envelope Card on Stage 1 */
+    .storybook-cream-card {
+      background:
+        radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.92) 0%, transparent 45%),
+        radial-gradient(circle at 82% 78%, rgba(255, 214, 232, 0.55) 0%, transparent 50%),
+        linear-gradient(170deg, #fffdf9 0%, #fdf5f7 52%, #f9eef4 100%);
+      color: #3d2438;
+      border: 2px solid rgba(255, 255, 255, 0.9);
       box-shadow:
-        0 10px 22px -6px rgba(164, 96, 168, 0.42),
-        inset 0 2px 3px rgba(255, 255, 255, 0.92),
-        inset 0 -2px 4px rgba(186, 120, 196, 0.35);
+        0 24px 55px -12px rgba(0, 0, 0, 0.72),
+        0 0 36px -6px rgba(255, 182, 213, 0.45),
+        inset 0 2px 0 rgba(255, 255, 255, 1);
+      position: relative;
+    }
+
+    .storybook-dots {
+      background-image:
+        radial-gradient(rgba(244, 154, 193, 0.45) 1.4px, transparent 1.4px),
+        radial-gradient(rgba(196, 181, 253, 0.45) 1.4px, transparent 1.4px),
+        radial-gradient(rgba(253, 224, 71, 0.42) 1.2px, transparent 1.2px);
+      background-size: 38px 38px;
+      background-position: 0 0, 19px 19px, 9px 28px;
+    }
+
+    .btn-open-surprise {
+      background: linear-gradient(180deg, #faf2fc 0%, #ecd4f2 52%, #dfb9ea 100%);
+      color: #6b345c;
+      border: 1.5px solid #e7b8f0;
+      box-shadow:
+        0 10px 22px -6px rgba(154, 88, 158, 0.38),
+        inset 0 2px 3px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 4px rgba(183, 117, 193, 0.35);
       transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .btn-open-surprise:hover {
       transform: translateY(-2px) scale(1.02);
       box-shadow:
-        0 14px 28px -6px rgba(164, 96, 168, 0.52),
-        inset 0 2px 3px rgba(255, 255, 255, 0.95);
+        0 14px 28px -6px rgba(154, 88, 158, 0.5),
+        inset 0 2px 3px rgba(255, 255, 255, 1);
     }
     .btn-open-surprise:active {
       transform: translateY(1px) scale(0.98);
@@ -237,7 +240,6 @@
     }
     .wish-spark { position: absolute; pointer-events: none; animation: wishRise 2.4s ease-out forwards; }
 
-    /* Swipe-down cake cut animations */
     #cake-cut-slice {
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
     }
@@ -365,7 +367,7 @@
     }
   </style>
 </head>
-<body class="stage-1-pastel relative flex flex-col items-center justify-between min-h-[100dvh] selection:bg-hotpink-500 selection:text-white">
+<body class="relative flex flex-col items-center justify-between min-h-[100dvh] selection:bg-hotpink-500 selection:text-white">
 
   <div class="pastel-orb w-80 h-80 bg-hotpink-500/40 top-[-70px] left-[-70px]"></div>
   <div class="pastel-orb w-80 h-80 bg-royal-400/35 bottom-[-80px] right-[-60px]" style="animation-delay: -4s;"></div>
@@ -408,88 +410,91 @@
     </div>
   </header>
 
-  <main class="relative z-20 flex-1 w-full max-w-xl px-4 py-2 flex items-center justify-center">
-    <!-- STAGE 1: FULL-BLEED CREAM PASTEL STORYBOOK ENVELOPE & BEAR VIEW (MATCHES VIDEO) -->
-    <section id="stage-1" class="stage active w-full flex-col items-center text-center relative">
-      <!-- Subtle pastel polka-dot scatter across Stage 1 -->
-      <div class="fixed inset-0 pointer-events-none opacity-45 z-0"
-        style="background-image: radial-gradient(#f3a6c8 1.5px, transparent 1.5px), radial-gradient(#c4b5fd 1.5px, transparent 1.5px), radial-gradient(#fde047 1.3px, transparent 1.3px); background-size: 46px 46px; background-position: 0 0, 23px 23px, 11px 34px;"></div>
+  <main class="relative z-20 flex-1 w-full max-w-xl px-4 py-3 flex items-center justify-center">
+    <!-- STAGE 1: CREAM PASTEL STORYBOOK CARD -->
+    <section id="stage-1" class="stage active w-full flex-col items-center text-center">
+      <div class="storybook-cream-card w-full max-w-md rounded-3xl px-5 py-7 sm:px-8 sm:py-9 flex flex-col items-center overflow-hidden">
+        <div class="storybook-dots absolute inset-0 pointer-events-none z-0"></div>
 
-      <div class="relative z-10 w-full max-w-md px-2 py-2 flex flex-col items-center">
         <!-- Top Handwritten Subtitle -->
-        <p class="font-script text-3xl sm:text-[34px] text-[#e14b7b] tracking-wide mb-1 drop-shadow-sm">
-          a little something <span class="text-[#d99b26] text-2xl">✦</span>
+        <p class="relative z-10 font-script text-3xl sm:text-[34px] text-[#e14b7b] tracking-wide mb-0.5">
+          a little something <span class="text-[#dfa432] text-2xl">✦</span>
         </p>
 
         <!-- Main Title -->
-        <h1 class="font-serif text-3xl sm:text-[38px] font-bold text-[#3b2135] leading-none tracking-tight">
+        <h1 class="relative z-10 font-serif text-3xl sm:text-[38px] font-bold text-[#3b2135] leading-none">
           There’s
         </h1>
-        <p class="font-script text-5xl sm:text-[58px] text-[#d9467a] leading-[1.05] mb-3 drop-shadow-sm">
+        <p class="relative z-10 font-script text-5xl sm:text-[58px] text-[#d9467a] leading-[1.06] mb-3">
           something for you
         </p>
 
-        <!-- Unified Storybook Illustration: Tucked Polka-Dot Note + Shaded Envelope + Party Bear + Bunny -->
-        <div id="gift-box-wrap" class="animate-float relative w-full max-w-[360px] my-1 cursor-pointer select-none" onclick="unwrapGift()">
-          <svg viewBox="0 0 380 275" class="w-full h-auto overflow-visible drop-shadow-[0_18px_28px_rgba(120,72,96,0.22)]" xmlns="http://www.w3.org/2000/svg">
+        <!-- Artwork Container: Uses ./stage1_hero.png if uploaded to GitHub, else rich storybook SVG -->
+        <div id="gift-box-wrap" class="animate-float relative z-10 w-full max-w-[345px] my-1 cursor-pointer select-none flex flex-col items-center" onclick="unwrapGift()">
+          <img id="stage1-custom-art" src="./stage1_hero.png" alt="Birthday surprise envelope and bear for Buji"
+            class="hidden w-full h-auto rounded-2xl object-contain"
+            onload="this.classList.remove('hidden'); document.getElementById('stage1-fallback-svg').classList.add('hidden');"
+            onerror="this.classList.add('hidden'); document.getElementById('stage1-fallback-svg').classList.remove('hidden');" />
+
+          <svg id="stage1-fallback-svg" viewBox="0 0 380 272" class="w-full h-auto overflow-visible drop-shadow-[0_14px_24px_rgba(120,72,96,0.2)]" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="envBodyGrad" x1="90" y1="95" x2="290" y2="235" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#fdf4e3"/>
-                <stop offset="55%" stop-color="#f5e3c6"/>
-                <stop offset="100%" stop-color="#e8cda7"/>
+              <linearGradient id="envBodyGrad" x1="92" y1="98" x2="288" y2="232" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fff6e8"/>
+                <stop offset="55%" stop-color="#f5e1c3"/>
+                <stop offset="100%" stop-color="#e5c69c"/>
               </linearGradient>
-              <linearGradient id="envFlapGrad" x1="190" y1="95" x2="190" y2="178" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#f7e7ce"/>
-                <stop offset="100%" stop-color="#e5c79e"/>
+              <linearGradient id="envFlapGrad" x1="190" y1="145" x2="190" y2="232" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#faecd7"/>
+                <stop offset="100%" stop-color="#e3c296"/>
               </linearGradient>
-              <linearGradient id="notePaperGrad" x1="120" y1="22" x2="260" y2="145" gradientUnits="userSpaceOnUse">
+              <linearGradient id="notePaperGrad" x1="120" y1="22" x2="260" y2="148" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#ffffff"/>
-                <stop offset="100%" stop-color="#fff6f9"/>
+                <stop offset="100%" stop-color="#fff7fa"/>
               </linearGradient>
-              <radialGradient id="bearFurGrad" cx="0.4" cy="0.35" r="0.65">
-                <stop offset="0%" stop-color="#f2b880"/>
-                <stop offset="65%" stop-color="#d99152"/>
-                <stop offset="100%" stop-color="#b46b32"/>
+              <radialGradient id="bearFurGrad" cx="0.38" cy="0.32" r="0.68">
+                <stop offset="0%" stop-color="#f7c593"/>
+                <stop offset="58%" stop-color="#dc9354"/>
+                <stop offset="100%" stop-color="#ab6229"/>
               </radialGradient>
               <radialGradient id="heartSealGrad" cx="0.35" cy="0.3" r="0.7">
-                <stop offset="0%" stop-color="#ff9ebb"/>
-                <stop offset="55%" stop-color="#f45d85"/>
-                <stop offset="100%" stop-color="#c9365d"/>
+                <stop offset="0%" stop-color="#ffadc7"/>
+                <stop offset="55%" stop-color="#f25782"/>
+                <stop offset="100%" stop-color="#c22e56"/>
               </radialGradient>
+              <linearGradient id="lavenderBowGrad" x1="130" y1="145" x2="250" y2="225" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ead6ff"/>
+                <stop offset="55%" stop-color="#cfa8f7"/>
+                <stop offset="100%" stop-color="#b180e8"/>
+              </linearGradient>
             </defs>
 
-            <!-- Soft Ground Shadow -->
-            <ellipse cx="192" cy="242" rx="142" ry="14" fill="#b8849e" opacity="0.24"/>
+            <ellipse cx="192" cy="242" rx="140" ry="13" fill="#b9869f" opacity="0.22"/>
+            <path d="M292 34 L294.5 41 L301.5 43.5 L294.5 46 L292 53 L289.5 46 L282.5 43.5 L289.5 41 Z" fill="#e6b64c"/>
+            <path d="M98 48 L100 53 L105 55 L100 57 L98 62 L96 57 L91 55 L96 53 Z" fill="#f48fb1"/>
 
-            <!-- Floating Sparkle Stars -->
-            <path d="M294 34 L297 42 L305 45 L297 48 L294 56 L291 48 L283 45 L291 42 Z" fill="#e8b84b" opacity="0.85"/>
-            <path d="M98 46 L100 51 L105 53 L100 55 L98 60 L96 55 L91 53 L96 51 Z" fill="#f48fb1" opacity="0.8"/>
+            <!-- Envelope Back -->
+            <rect x="92" y="96" width="196" height="132" rx="14" fill="#e6c69b" stroke="#d5b082" stroke-width="1.5"/>
 
-            <!-- Envelope Back Interior -->
-            <rect x="92" y="96" width="196" height="132" rx="14" fill="#e6c79c" stroke="#d5b082" stroke-width="1.5"/>
-
-            <!-- Polka-Dot Note Card Tucked Inside Envelope -->
-            <g transform="rotate(-1.5 190 95)">
-              <rect x="118" y="24" width="144" height="122" rx="10" fill="url(#notePaperGrad)" stroke="#f1c8d8" stroke-width="1.6"/>
-              <!-- Pastel Polka Dots on Note -->
-              <circle cx="134" cy="40" r="2.2" fill="#f9a8d4"/><circle cx="156" cy="36" r="2" fill="#fde047"/>
-              <circle cx="182" cy="34" r="2.2" fill="#c4b5fd"/><circle cx="212" cy="36" r="2" fill="#f9a8d4"/>
-              <circle cx="242" cy="42" r="2.2" fill="#93c5fd"/><circle cx="132" cy="66" r="2" fill="#c4b5fd"/>
-              <circle cx="246" cy="68" r="2.2" fill="#fde047"/><circle cx="136" cy="92" r="2.2" fill="#fde047"/>
-              <circle cx="244" cy="94" r="2" fill="#f9a8d4"/>
-              <!-- Small Gold Sparkle & "for Buji" inside Note -->
-              <text x="190" y="54" text-anchor="middle" fill="#e0a836" font-size="12">✦</text>
-              <text x="190" y="72" text-anchor="middle" fill="#7c5c6b" font-family="'Playfair Display', serif" font-style="italic" font-size="14">for</text>
-              <text id="svg-recipient-text" x="190" y="103" text-anchor="middle" fill="#d9467a" font-family="'Great Vibes', cursive" font-size="34">Buji</text>
+            <!-- Polka-Dot Note Tucked Inside Envelope Opening -->
+            <g transform="rotate(-1.2 190 92)">
+              <rect x="118" y="22" width="144" height="122" rx="10" fill="url(#notePaperGrad)" stroke="#f2cade" stroke-width="1.6"/>
+              <circle cx="134" cy="38" r="2.2" fill="#f9a8d4"/><circle cx="156" cy="34" r="2" fill="#fde047"/>
+              <circle cx="182" cy="32" r="2.2" fill="#c4b5fd"/><circle cx="212" cy="34" r="2" fill="#f9a8d4"/>
+              <circle cx="242" cy="40" r="2.2" fill="#93c5fd"/><circle cx="132" cy="64" r="2" fill="#c4b5fd"/>
+              <circle cx="246" cy="66" r="2.2" fill="#fde047"/><circle cx="136" cy="90" r="2.2" fill="#fde047"/>
+              <circle cx="244" cy="92" r="2" fill="#f9a8d4"/>
+              <text x="190" y="52" text-anchor="middle" fill="#e0a836" font-size="12">✦</text>
+              <text x="190" y="70" text-anchor="middle" fill="#7c5c6b" font-family="'Playfair Display', serif" font-style="italic" font-size="14">for</text>
+              <text id="svg-recipient-text" x="190" y="102" text-anchor="middle" fill="#d9467a" font-family="'Great Vibes', cursive" font-size="35">Buji</text>
               <text x="190" y="118" text-anchor="middle" fill="#e598b5" font-size="10" letter-spacing="3">✦ ♥ ✦</text>
             </g>
 
-            <!-- Envelope Front Side & Bottom Flaps -->
+            <!-- Envelope Front Pocket -->
             <path d="M92 104 L190 172 L92 224 Z" fill="url(#envBodyGrad)" stroke="#d9b78c" stroke-width="1.4"/>
             <path d="M288 104 L190 172 L288 224 Z" fill="url(#envBodyGrad)" stroke="#d9b78c" stroke-width="1.4"/>
             <path d="M92 224 Q190 148 288 224 Q286 232 276 232 L104 232 Q94 232 92 224 Z" fill="url(#envFlapGrad)" stroke="#d4af80" stroke-width="1.6"/>
 
-            <!-- Lavender Sprigs Tucked Behind Seal -->
+            <!-- Lavender Sprigs -->
             <g stroke="#6c8f6e" stroke-width="1.8" stroke-linecap="round">
               <path d="M188 164 L172 126"/>
               <path d="M191 164 L190 120"/>
@@ -501,34 +506,30 @@
               <circle cx="208" cy="128" r="3"/><circle cx="205" cy="135" r="2.8"/><circle cx="202" cy="142" r="2.6"/>
             </g>
 
-            <!-- Lavender Satin Bow & Flowing Ribbons -->
-            <path d="M186 172 L152 226 L163 228 L190 178 Z" fill="#c084fc" stroke="#9333ea" stroke-width="1.1"/>
-            <path d="M194 172 L228 226 L217 228 L190 178 Z" fill="#c084fc" stroke="#9333ea" stroke-width="1.1"/>
-            <path d="M188 168 C162 146 134 156 144 176 C152 190 178 178 188 170 Z" fill="#d8b4fe" stroke="#9333ea" stroke-width="1.3"/>
-            <path d="M192 168 C218 146 246 156 236 176 C228 190 202 178 192 170 Z" fill="#d8b4fe" stroke="#9333ea" stroke-width="1.3"/>
+            <!-- Lavender Bow & Ribbons -->
+            <path d="M186 172 L152 226 L163 228 L190 178 Z" fill="url(#lavenderBowGrad)" stroke="#9333ea" stroke-width="1.1"/>
+            <path d="M194 172 L228 226 L217 228 L190 178 Z" fill="url(#lavenderBowGrad)" stroke="#9333ea" stroke-width="1.1"/>
+            <path d="M188 168 C162 146 134 156 144 176 C152 190 178 178 188 170 Z" fill="url(#lavenderBowGrad)" stroke="#9333ea" stroke-width="1.3"/>
+            <path d="M192 168 C218 146 246 156 236 176 C228 190 202 178 192 170 Z" fill="url(#lavenderBowGrad)" stroke="#9333ea" stroke-width="1.3"/>
 
-            <!-- Glossy Pink Heart Wax Seal in Center -->
+            <!-- Glossy Pink Heart Seal -->
             <g transform="translate(190, 170)">
               <circle r="19" fill="#f9a8d4" stroke="#f472b6" stroke-width="1.5"/>
               <path d="M0 11 C0 11 -12 2 -12 -5 C-12 -9.5 -8.5 -12.5 -4.5 -12.5 C-2 -12.5 -0.6 -11 0 -9.4 C0.6 -11 2 -12.5 4.5 -12.5 C8.5 -12.5 12 -9.5 12 -5 C12 2 0 11 0 11 Z" fill="url(#heartSealGrad)" stroke="#ffe4e6" stroke-width="1.2"/>
               <ellipse cx="-5" cy="-6" rx="2.5" ry="1.4" transform="rotate(-25 -5 -6)" fill="#ffffff" opacity="0.75"/>
             </g>
 
-            <!-- Party Bear Holding Gift Box on Left Side of Envelope -->
+            <!-- Shaded Bear Holding Gift on Left -->
             <g transform="translate(18, 96)">
-              <!-- Striped Party Hat -->
               <polygon points="48,4 32,36 64,36" fill="#fbcfe8" stroke="#db2777" stroke-width="1.5"/>
               <line x1="39" y1="22" x2="57" y2="22" stroke="#f472b6" stroke-width="3"/>
               <line x1="35" y1="30" x2="61" y2="30" stroke="#fde047" stroke-width="3"/>
               <circle cx="48" cy="4" r="5" fill="#fde047" stroke="#f59e0b" stroke-width="1.2"/>
-              <!-- Ears -->
               <circle cx="26" cy="42" r="11" fill="url(#bearFurGrad)" stroke="#9a5b2c" stroke-width="1.5"/>
               <circle cx="26" cy="42" r="6" fill="#f7cfa8"/>
               <circle cx="70" cy="42" r="11" fill="url(#bearFurGrad)" stroke="#9a5b2c" stroke-width="1.5"/>
               <circle cx="70" cy="42" r="6" fill="#f7cfa8"/>
-              <!-- Head -->
               <circle cx="48" cy="56" r="26" fill="url(#bearFurGrad)" stroke="#9a5b2c" stroke-width="1.6"/>
-              <!-- Rosy Cheeks, Eyes & Muzzle -->
               <circle cx="33" cy="60" r="4.5" fill="#fda4af" opacity="0.65"/>
               <circle cx="63" cy="60" r="4.5" fill="#fda4af" opacity="0.65"/>
               <circle cx="38" cy="52" r="3" fill="#2d1a10"/>
@@ -538,19 +539,16 @@
               <ellipse cx="48" cy="61" rx="9" ry="6.5" fill="#fde8d7"/>
               <circle cx="48" cy="58.5" r="2.8" fill="#5c3317"/>
               <path d="M44 63 Q48 67 52 63" stroke="#5c3317" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-              <!-- Chubby Bear Body & Paws -->
               <ellipse cx="48" cy="104" rx="23" ry="26" fill="url(#bearFurGrad)" stroke="#9a5b2c" stroke-width="1.6"/>
               <ellipse cx="48" cy="106" rx="13" ry="16" fill="#f7cfa8"/>
-              <!-- Pink Gift Box Held in Front -->
               <rect x="44" y="84" width="34" height="30" rx="5" fill="#fbcfe8" stroke="#db2777" stroke-width="1.6"/>
               <rect x="42" y="80" width="38" height="7" rx="3" fill="#f9a8d4" stroke="#db2777" stroke-width="1.4"/>
               <line x1="61" y1="80" x2="61" y2="114" stroke="#e11d48" stroke-width="3"/>
               <line x1="44" y1="99" x2="78" y2="99" stroke="#e11d48" stroke-width="3"/>
-              <!-- Left Paw Holding Box -->
               <circle cx="42" cy="98" r="7" fill="url(#bearFurGrad)" stroke="#9a5b2c" stroke-width="1.4"/>
             </g>
 
-            <!-- Tiny Cute Bunny Peeking on Right Side of Envelope -->
+            <!-- Cute Bunny on Right -->
             <g transform="translate(274, 134)">
               <ellipse cx="22" cy="22" rx="6" ry="19" transform="rotate(-10 22 22)" fill="#fffaf5" stroke="#d8c3b8" stroke-width="1.5"/>
               <ellipse cx="22" cy="22" rx="2.8" ry="13" transform="rotate(-10 22 22)" fill="#fbcfe8"/>
@@ -567,17 +565,16 @@
           </svg>
         </div>
 
-        <!-- Glossy Pill Button matching video -->
+        <p class="relative z-10 text-xs text-[#7c556a] font-serif italic mt-1 mb-3">
+          From <span data-sender>Rajesh</span> with love 💕
+        </p>
+
         <button type="button" onclick="unwrapGift()"
-          class="btn-open-surprise w-full max-w-[270px] py-3 px-7 rounded-full font-serif italic font-semibold text-base sm:text-lg flex items-center justify-center gap-2.5 cursor-pointer mt-1">
+          class="btn-open-surprise relative z-10 w-full max-w-[270px] py-3 px-7 rounded-full font-serif italic font-semibold text-base sm:text-lg flex items-center justify-center gap-2.5 cursor-pointer">
           <span class="text-[#d9467a] text-sm">♥</span>
           <span>Open your surprise</span>
           <span class="text-[#d99b26] text-sm">✦</span>
         </button>
-
-        <p class="text-[11px] text-[#8c5a74] font-serif italic mt-2.5">
-          Wrapped with love by <span data-sender>Rajesh</span> 💕
-        </p>
       </div>
     </section>
 
@@ -1840,16 +1837,14 @@
 
     function animationLoop() {
       ambCtx.clearRect(0, 0, ambCanvas.width, ambCanvas.height);
-      if (currentStage !== 1) {
-        for (const item of ambientItems) {
-          item.y += item.speedY; item.sway += item.swaySpeed; item.x += Math.sin(item.sway) * 0.6; item.rot += item.vRot;
-          if (item.speedY > 0 && item.y > ambCanvas.height + 20) { item.y = -20; item.x = Math.random() * ambCanvas.width; }
-          if (item.speedY < 0 && item.y < -20) { item.y = ambCanvas.height + 20; item.x = Math.random() * ambCanvas.width; }
-          ambCtx.save(); ambCtx.translate(item.x, item.y);
-          if (item.type === 'butterfly') { ambCtx.font = `${item.size}px serif`; ambCtx.globalAlpha = 0.72; ambCtx.fillText('🦋', -6, 6); }
-          else { ambCtx.rotate((item.rot * Math.PI) / 180); ambCtx.fillStyle = item.color; drawStar(ambCtx, item.size); }
-          ambCtx.restore();
-        }
+      for (const item of ambientItems) {
+        item.y += item.speedY; item.sway += item.swaySpeed; item.x += Math.sin(item.sway) * 0.6; item.rot += item.vRot;
+        if (item.speedY > 0 && item.y > ambCanvas.height + 20) { item.y = -20; item.x = Math.random() * ambCanvas.width; }
+        if (item.speedY < 0 && item.y < -20) { item.y = ambCanvas.height + 20; item.x = Math.random() * ambCanvas.width; }
+        ambCtx.save(); ambCtx.translate(item.x, item.y);
+        if (item.type === 'butterfly') { ambCtx.font = `${item.size}px serif`; ambCtx.globalAlpha = 0.72; ambCtx.fillText('🦋', -6, 6); }
+        else { ambCtx.rotate((item.rot * Math.PI) / 180); ambCtx.fillStyle = item.color; drawStar(ambCtx, item.size); }
+        ambCtx.restore();
       }
       fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
       for (let i = fxParticles.length - 1; i >= 0; i--) {
@@ -1862,7 +1857,7 @@
           fxCtx.rotate((p.rot * Math.PI) / 180); fxCtx.fillStyle = p.color;
           if (p.mode === 'heart') drawHeart(fxCtx, p.size);
           else if (p.mode === 'star') drawStar(fxCtx, p.size);
-          else if (p.mode === 'spark') { fxCtx.beginPath(); fxCtx.arc(0, 0, p.size, 0, Math.PI * 2); fxCtx.fill(); }
+          else if (p.mode === 'spark') { fxCtx.beginPath(); fx.arc(0, 0, p.size, 0, Math.PI * 2); fxCtx.fill(); }
           else drawPetal(fxCtx, p.size);
         }
         fxCtx.restore();
@@ -1881,8 +1876,7 @@
       const box = document.getElementById('progress-dots'); box.innerHTML = '';
       for (let i = 1; i <= TOTAL_STAGES; i++) {
         const dot = document.createElement('span');
-        const inactiveDot = currentStage === 1 ? 'bg-pink-300/70' : 'bg-royal-400/40';
-        dot.className = `h-1.5 rounded-full transition-all duration-300 ${i === currentStage ? 'w-4 bg-luxgold-400 shadow-sm' : i < currentStage ? 'w-1.5 bg-hotpink-400' : `w-1.5 ${inactiveDot}`}`;
+        dot.className = `h-1.5 rounded-full transition-all duration-300 ${i === currentStage ? 'w-4 bg-luxgold-400 shadow-sm' : i < currentStage ? 'w-1.5 bg-hotpink-400' : 'w-1.5 bg-royal-400/40'}`;
         box.appendChild(dot);
       }
       const backBtn = document.getElementById('btn-nav-back');
@@ -1895,9 +1889,7 @@
       stopSlideshow(); stopVoiceNote(); stopFinaleVideo(); stopLetterTypewriter(); if (currentStage === 12 && num !== 11) stopSlideshowMusic(true);
       document.querySelectorAll('.stage').forEach(el => el.classList.remove('active'));
       const target = document.getElementById(`stage-${num}`); if (!target) return;
-      currentStage = num; target.classList.add('active');
-      document.body.classList.toggle('stage-1-pastel', num === 1);
-      renderProgressDots();
+      currentStage = num; target.classList.add('active'); renderProgressDots();
       if (num === 3) { syncStageLightsUI(); }
       else if (num === 5) initBalloons();
       else if (num === 6) initMysteryBoxes();
@@ -2690,7 +2682,6 @@
         if (dataScript) dataScript.textContent = JSON.stringify(KEEPSAKE);
         cloneDoc.querySelectorAll('.stage').forEach(s => s.classList.remove('active'));
         const s1 = cloneDoc.querySelector('#stage-1'); if (s1) s1.classList.add('active');
-        cloneDoc.body.classList.add('stage-1-pastel');
         const modal = cloneDoc.querySelector('#personalise-modal'); if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
         const htmlString = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
         const blob = new Blob([htmlString], { type: 'text/html;charset=utf-8' });
