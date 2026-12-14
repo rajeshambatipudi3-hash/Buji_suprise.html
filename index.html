@@ -486,7 +486,7 @@
             <path d="M115 128 C106 122 100 130 106 134 C110 136 114 132 115 130 Z" fill="#F5C451"/>
             <path d="M115 128 C124 122 130 130 124 134 C120 136 116 132 115 130 Z" fill="#F5C451"/>
             <circle cx="115" cy="129" r="3" fill="#0B0B12"/>
-            <rect x="76" y="66" width="78" height="38" rx="8" fill="#FF4FA3" stroke="#FDE047" stroke-width="2"/>
+            <rect x="76" y="66" width="78" height="38" rx="8" fill="#FF4FA3" stroke="#F5C451" stroke-width="2"/>
             <path d="M76 76 Q86 85 96 76 T116 76 T136 76 T154 76 L154 68 L76 68 Z" fill="#38BDF8"/>
             <rect x="96" y="34" width="7" height="32" rx="3" fill="#38BDF8" stroke="#FDE047" stroke-width="1.2"/>
             <rect x="111.5" y="28" width="7" height="38" rx="3" fill="#F5C451" stroke="#FFFFFF" stroke-width="1.2"/>
@@ -584,7 +584,7 @@
         <div class="w-full min-h-[96px] mt-2 mb-5 flex items-center justify-center">
           <div id="jar-note-card" class="w-full rounded-2xl bg-royal-900/90 p-4 border-2 border-luxgold-400/70 shadow-md text-center">
             <p id="jar-note-index" class="text-[10px] font-semibold uppercase tracking-[0.2em] text-sunshine-300 mb-1">Tap the jar above ✨</p>
-            <p id="jar-note-text" class="font-serif italic text-white text-sm sm:text-base leading-relaxed">"12 sweet reasons why you are my favourite person in the world..."</p>
+            <p id="jar-note-text" class="font-serif italic text-white text-sm sm:text-base leading-relaxed">"Sweet reasons why you are my favourite person in the world..."</p>
           </div>
         </div>
         <button type="button" onclick="goToStage(9)" class="btn-coquette px-8 py-3 rounded-full font-bold text-sm sm:text-base cursor-pointer">Our Cute Story Timeline 🎀</button>
@@ -887,7 +887,7 @@
         </div>
         <div class="p-3.5 rounded-2xl bg-royal-900/80 border border-luxgold-400/40 space-y-2">
           <p class="text-xs font-semibold text-sunshine-300">💌 Personal Love Letter</p>
-          <textarea id="edit-letter-body" rows="5" class="w-full rounded-xl bg-velvet-950 border border-royal-400/40 p-2.5 text-xs text-white focus:outline-none focus:border-luxgold-400"></textarea>
+          <textarea id="edit-letter-body" rows="6" class="w-full rounded-xl bg-velvet-950 border border-royal-400/40 p-2.5 text-xs text-white focus:outline-none focus:border-luxgold-400"></textarea>
         </div>
       </div>
       <div class="pt-3 border-t border-luxgold-400/30 flex flex-col sm:flex-row gap-2">
@@ -998,7 +998,7 @@
           "sticker": "🎀"
         }
       ],
-      "letterBody": "Happy Birthday, my sweetest princess! Even when we're miles apart, you are the closest thing to my heart every single second of the day.\n\nThank you for being my calm in the chaos, my favourite laugh, and the prettiest chapter of my life. I adore everything about you—your sparkling smile, your kind heart, and the magic you bring into my world.\n\nToday I wish you endless happiness, warm hugs, and every single dream your heart holds. I can't wait to spoil you on all our birthdays to come.",
+      "letterBody": "Happy Birthday, my sweetest princess! Even when we're miles apart, you are the closest thing to my heart every single second of the day.\n\nThank you for being my calm in the chaos, my favourite laugh, and the prettiest chapter of my life. I adore everything about you—your sparkling smile, your kind heart, and the magic you bring into my world.\n\nAfter my mother, it has always been you, my dear. I love you with that same pure, endless care—happy birthday, Buji.\n\nToday I wish you endless happiness, warm hugs, and every single dream your heart holds. I can't wait to spoil you on all our birthdays to come.",
       "customAudioData": "./AP_Dhillon_Gurinder_Gill_Intense_-_Excuses_(mp3.pm).mp3",
       "customAudioName": "Excuses — AP Dhillon",
       "customVoiceData": "./Buji.mp3",
@@ -1041,6 +1041,7 @@
       { label: 'Movie Night 🎬', color: '#F5C451', text: '#0B0B12' }
     ];
     const JAR_REASONS = [
+      "After my mother, it has always been you, my dear. I love you with that same pure, endless care—happy birthday, Buji.",
       "The way your smile instantly makes even my toughest day feel lighter.",
       "How effortlessly you turn ordinary moments into my favourite fairy-tale memories.",
       "Your kindness, your warmth, and the gentle way you care for everyone around you.",
@@ -1108,7 +1109,7 @@
 
     let audioCtx = null, masterGain = null, dryBus = null, wetBus = null, convolver = null;
     let currentTrackIdx = 0, isMusicPlaying = false, sequencerTimer = null, seqStep = 0;
-    let musicMode = 'custom'; // 'custom' | 'bonus' | 'builtin'
+    let musicMode = 'custom';
     let bonusAudioName = 'Special Song';
 
     function createStereoReverbIR(ctx, duration = 2.6, decay = 2.3) {
