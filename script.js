@@ -5,11 +5,21 @@ const CONFIG = {
   from: "Jeshu",
   finalLine: "May this year bring you countless little reasons to smile, Buji.",
   photos: [
-    { src: "photo1.jpg", caption: "memory 1", emoji: "🧸" },
-    { src: "photo2.jpg", caption: "memory 2", emoji: "🐰" },
-    { src: "photo3.jpg", caption: "memory 3", emoji: "🧸" },
-    { src: "photo4.jpg", caption: "memory 4", emoji: "🐰" },
-    { src: "photo5.jpg", caption: "memory 5", emoji: "🧸" }
+    { src: "photo1.jpg", caption: "memory 1", emoji: "🧸", track: "slideshow.mp3" },
+    { src: "photo2.jpg", caption: "memory 2", emoji: "🐰", track: "slideshow.mp3" },
+    { src: "photo3.jpg", caption: "memory 3", emoji: "🧸", track: "slideshow.mp3" },
+    { src: "photo4.jpg", caption: "memory 4", emoji: "🐰", track: "slideshow.mp3" },
+    { src: "photo5.jpg", caption: "memory 5", emoji: "🧸", track: "slideshow.mp3" },
+    { src: "photo6.jpg", caption: "memory 6", emoji: "🐰", track: "slideshow.mp3" },
+    { src: "photo7.jpg", caption: "memory 7", emoji: "🧸", track: "slideshow.mp3" },
+    { src: "photo8.jpg", caption: "memory 8", emoji: "🐰", track: "slideshow2.mp3" },
+    { src: "photo9.jpg", caption: "memory 9", emoji: "🧸", track: "slideshow2.mp3" },
+    { src: "photo10.jpg", caption: "memory 10", emoji: "🐰", track: "slideshow2.mp3" },
+    { src: "photo11.jpg", caption: "memory 11", emoji: "🧸", track: "slideshow2.mp3" },
+    { src: "photo12.jpg", caption: "memory 12", emoji: "🐰", track: "slideshow2.mp3" },
+    { src: "photo13.jpg", caption: "memory 13", emoji: "🧸", track: "slideshow2.mp3" },
+    { src: "photo14.jpg", caption: "memory 14", emoji: "🐰", track: "slideshow2.mp3" },
+    { src: "photo15.jpg", caption: "memory 15", emoji: "🧸", track: "slideshow2.mp3" }
   ],
   letter: [
     "Happy birthday, Buji.",
@@ -36,24 +46,79 @@ $("#sign").textContent = "— " + from;
 $("#finalLine").textContent = CONFIG.finalLine;
 $("#letterBody").innerHTML = CONFIG.letter.map(() => `<p></p>`).join("");
 $$("#letterBody p").forEach((p, i) => p.textContent = CONFIG.letter[i]);
-$("#polaroids").innerHTML = CONFIG.photos.map(() => `<div class="polaroid"><div class="ph"></div><span></span></div>`).join("");
-$$(".polaroid").forEach((el, i) => {
-  const p = CONFIG.photos[i];
-  const ph = el.querySelector(".ph");
-  if (p.src) {
-    const im = new Image();
-    im.src = p.src;
-    im.alt = p.caption;
-    im.onerror = () => {
-      im.remove();
+
+const sets = [
+  { label: "Photos 1–7 (slideshow.mp3)", track: "slideshow.mp3", items: CONFIG.photos.slice(0, 7) },
+  { label: "Photos 8–15 (slideshow2.mp3)", track: "slideshow2.mp3", items: CONFIG.photos.slice(7) }
+];
+let activeSet = 0;
+
+function ensurePhotoControls() {
+  const memScene = $("#s-memories");
+  const polaroidsEl = $("#polaroids");
+  if (!memScene || !polaroidsEl || $("#photoSetSwitcher")) return;
+
+  const switcher = document.createElement("div");
+  switcher.id = "photoSetSwitcher";
+  switcher.style.display = "flex";
+  switcher.style.gap = "8px";
+  switcher.style.flexWrap = "wrap";
+  switcher.style.justifyContent = "center";
+
+  sets.forEach((set, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn ghost";
+    btn.style.marginTop = "0";
+    btn.style.padding = "8px 14px";
+    btn.style.fontSize = ".85rem";
+    btn.textContent = set.label;
+    btn.addEventListener("click", () => renderPhotoSet(idx, true));
+    switcher.appendChild(btn);
+  });
+
+  memScene.insertBefore(switcher, polaroidsEl);
+}
+
+function renderPhotoSet(idx, switchTrack = false) {
+  activeSet = idx;
+  const currentSet = sets[idx];
+  const polaroidsEl = $("#polaroids");
+  if (!currentSet || !polaroidsEl) return;
+
+  polaroidsEl.innerHTML = currentSet.items
+    .map(() => `<div class="polaroid"><div class="ph"></div><span></span></div>`)
+    .join("");
+
+  polaroidsEl.querySelectorAll(".polaroid").forEach((el, i) => {
+    const p = currentSet.items[i];
+    const ph = el.querySelector(".ph");
+    if (p.src) {
+      const im = new Image();
+      im.src = p.src;
+      im.alt = p.caption;
+      im.onerror = () => {
+        im.remove();
+        ph.textContent = p.emoji || "🧸";
+      };
+      ph.appendChild(im);
+    } else {
       ph.textContent = p.emoji || "🧸";
-    };
-    ph.appendChild(im);
-  } else {
-    ph.textContent = p.emoji || "🧸";
+    }
+    el.querySelector("span").textContent = p.caption;
+  });
+
+  $$("#photoSetSwitcher button").forEach((b, i) => {
+    b.style.outline = i === idx ? "2px solid var(--rose)" : "none";
+  });
+
+  if (switchTrack && currentSet.track) {
+    playTrack(currentSet.track);
   }
-  el.querySelector("span").textContent = p.caption;
-});
+}
+
+ensurePhotoControls();
+renderPhotoSet(0, false);
 
 /* ---------- scene engine ---------- */
 const order = ["intro", "dark", "hello", "cake", "wish", "memories", "letter", "final"];
@@ -75,6 +140,9 @@ function go(i) {
   const id = order[i];
   $("#s-" + id).classList.add("active");
   document.body.dataset.theme = themes[id];
+  if (id === "memories") {
+    renderPhotoSet(activeSet, true);
+  }
   if (id === "final") {
     burst(220);
     setTimeout(() => burst(120), 900);
@@ -228,17 +296,34 @@ function tick() {
 
 /* ---------- optional music ---------- */
 let audio;
+let currentTrack = "";
 
-function startMusic() {
-  if (!CONFIG.music) return;
+function playTrack(src) {
+  if (!src) return;
   const btn = $("#music");
   btn.hidden = false;
-  audio = new Audio(CONFIG.music);
-  audio.loop = true;
-  audio.volume = .5;
+
+  if (!audio) {
+    audio = new Audio(src);
+    audio.loop = true;
+    audio.volume = .5;
+    currentTrack = src;
+    btn.onclick = () => {
+      audio.paused ? audio.play().catch(() => {}) : audio.pause();
+      btn.style.opacity = audio.paused ? .5 : 1;
+    };
+  } else if (currentTrack !== src) {
+    audio.pause();
+    audio.src = src;
+    audio.load();
+    currentTrack = src;
+  }
+
   audio.play().catch(() => {});
-  btn.onclick = () => {
-    audio.paused ? audio.play() : audio.pause();
-    btn.style.opacity = audio.paused ? .5 : 1;
-  };
+  btn.style.opacity = 1;
+}
+
+function startMusic() {
+  const initialTrack = sets[activeSet]?.track || CONFIG.music;
+  playTrack(initialTrack);
 }
