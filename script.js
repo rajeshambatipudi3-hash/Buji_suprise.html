@@ -4,13 +4,12 @@ const CONFIG = {
   date: "Birthday",
   from: "Jeshu",
   finalLine: "May this year bring you countless little reasons to smile, Buji.",
-  // Add your photos inside an "images/" folder next to index.html
   photos: [
-    { src: "images/photo1.jpg", caption: "memory 1", emoji: "🧸" },
-    { src: "images/photo2.jpg", caption: "memory 2", emoji: "🐰" },
-    { src: "images/photo3.jpg", caption: "memory 3", emoji: "🧸" },
-    { src: "images/photo4.jpg", caption: "memory 4", emoji: "🐰" },
-    { src: "images/photo5.jpg", caption: "memory 5", emoji: "🧸" }
+    { src: "photo1.jpg", caption: "memory 1", emoji: "🧸" },
+    { src: "photo2.jpg", caption: "memory 2", emoji: "🐰" },
+    { src: "photo3.jpg", caption: "memory 3", emoji: "🧸" },
+    { src: "photo4.jpg", caption: "memory 4", emoji: "🐰" },
+    { src: "photo5.jpg", caption: "memory 5", emoji: "🧸" }
   ],
   letter: [
     "Happy birthday, Buji.",
@@ -20,8 +19,7 @@ const CONFIG = {
     "Whatever you wished for back there — I hope it finds you soon. And if it takes a little while, I'll be right here, cheering the loudest.",
     "Happy birthday. Today is all yours."
   ],
-  // Add your song inside an "audio/" folder next to index.html
-  music: "audio/slideshow.mp3"
+  music: "slideshow.mp3"
 };
 /* ================================== */
 
