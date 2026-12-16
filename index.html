@@ -368,7 +368,7 @@
   <canvas id="ambient-canvas"></canvas>
   <canvas id="fx-canvas"></canvas>
 
-  <audio id="custom-audio-el" src="./AP_Dhillon_Gurinder_Gill_Intense_-_Excuses_%28mp3.pm%29.mp3" loop preload="auto" playsinline></audio>
+  <audio id="custom-audio-el" src="./song.mp3" loop preload="auto" playsinline></audio>
   <audio id="voice-note-el" src="./Buji.mp3" preload="auto" playsinline></audio>
   <audio id="slideshow-audio-el" src="./slideshow.mp3" loop preload="auto" playsinline></audio>
   <audio id="slideshow-audio-el-2" src="./slideshow2.mp3" loop preload="auto" playsinline></audio>
@@ -390,7 +390,7 @@
         <span class="eq-bar"></span>
       </div>
       <span id="track-name" class="text-[11px] font-medium text-luxgold-200 max-w-[100px] sm:max-w-[165px] truncate">
-        Excuses — AP Dhillon
+        Our song 🎵
       </span>
       <button id="btn-music-play" type="button" onclick="toggleMusicPlay()"
         class="w-6 h-6 rounded-full bg-hotpink-500/25 hover:bg-hotpink-500/45 text-hotpink-300 border border-hotpink-400/50 flex items-center justify-center text-[11px] transition cursor-pointer"
@@ -1184,7 +1184,7 @@
                 Upload MP3 / Audio
                 <input type="file" accept="audio/*" class="hidden" onchange="handleCustomMP3(event)" />
               </label>
-              <span id="custom-mp3-status" class="text-[11px] text-royal-300">Linked: Excuses — AP Dhillon</span>
+              <span id="custom-mp3-status" class="text-[11px] text-royal-300">Linked: Our song 🎵</span>
             </div>
           </div>
         </div>
@@ -1312,8 +1312,8 @@
         }
       ],
       "letterBody": "Happy Birthday, my sweetest princess! Even when we're miles apart, you are the closest thing to my heart every single second of the day.\n\nThank you for being my calm in the chaos, my favourite laugh, and the prettiest chapter of my life. I adore everything about you—your sparkling smile, your kind heart, and the magic you bring into my world.\n\nAfter my mother, it has always been you, my dear. I love you with that same pure, endless care—happy birthday, Buji.\n\nToday I wish you endless happiness, warm hugs, and every single dream your heart holds. I can't wait to spoil you on all our birthdays to come.",
-      "customAudioData": "./AP_Dhillon_Gurinder_Gill_Intense_-_Excuses_%28mp3.pm%29.mp3",
-      "customAudioName": "Excuses — AP Dhillon",
+      "customAudioData": "./song.mp3",
+      "customAudioName": "Our song 🎵",
       "customVoiceData": "./Buji.mp3",
       "customVoiceName": "Buji.mp3"
     }
@@ -1514,4 +1514,6 @@
 
     function stopAllMusicElements() {
       clearInterval(sequencerTimer);
-      c
+      const cEl = document.getElementById('custom-audio-el');
+      const bEl = document.getElementById('bonus-audio-el');
+      if (cEl
