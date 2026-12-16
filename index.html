@@ -557,7 +557,7 @@
           From <span data-sender>Rajesh</span> with love 💕
         </p>
 
-        <button type="button" onclick="unwrapGift()"
+        <button type="button" onclick="event.stopPropagation(); goToStage(2);"
           class="btn-coquette relative z-10 w-full max-w-[270px] py-3 px-7 rounded-full font-serif italic font-bold text-base sm:text-lg flex items-center justify-center gap-2.5 cursor-pointer">
           <span class="text-[#0b0b12] text-sm">♥</span>
           <span>Open your surprise</span>
@@ -1514,5 +1514,4 @@
 
     function stopAllMusicElements() {
       clearInterval(sequencerTimer);
-      const cEl = document.getElementById('custom-audio-el');
-      con
+      const cEl = document.getElementById('cu
