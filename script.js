@@ -207,7 +207,7 @@
   /* ---------- 8. Picture friends: PNG teddy and bunny cut-outs from /images ---------- */
   function picImg(file, cls, alt) {
     var im = document.createElement("img");
-    im.src = file; // pictures sit next to index.html in the repo
+    im.src = (window.ROYAL_IMG && window.ROYAL_IMG[file]) || file; // pictures sit next to index.html in the repo
     im.alt = alt;
     im.className = "royal-pic " + (cls || "");
     im.decoding = "async";
