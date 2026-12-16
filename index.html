@@ -8,386 +8,7 @@
   <!-- Google Fonts: Great Vibes, Playfair Display, Poppins -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <style>
-/* ===== Royal polish (loads after Tailwind) ===== */
-:root {
-  --gold-1: #fff4c9;
-  --gold-2: #e9b949;
-  --gold-3: #9a6b14;
-  --navy: #08040f;
-  --navy-2: #1e0b5c;
-  --gold-glow: rgba(233, 185, 73, 0.5);
-}
-
-::selection { background: var(--gold-2); color: var(--navy); }
-
-body {
-  background:
-    radial-gradient(ellipse at 50% -10%, rgba(233, 185, 73, 0.16), transparent 55%),
-    radial-gradient(ellipse at 50% 110%, rgba(109, 40, 217, 0.45), transparent 60%),
-    linear-gradient(180deg, #08040f 0%, #160a33 100%) !important;
-  background-attachment: fixed;
-}
-
-/* Gold foil headings */
-h1.font-serif,
-h2.font-serif,
-h1.font-script {
-  background-image: linear-gradient(100deg, var(--gold-3) 0%, var(--gold-2) 35%, var(--gold-1) 50%, var(--gold-2) 65%, var(--gold-3) 100%);
-  background-size: 220% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent !important;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 2px 10px rgba(245, 196, 81, 0.22));
-  animation: foil 6s linear infinite;
-}
-@keyframes foil { to { background-position: 220% center; } }
-
-/* Gold hairline frame on the main cards */
-.rounded-3xl,
-.rounded-2xl {
-  box-shadow: 0 0 0 1px rgba(245, 196, 81, 0.22), 0 20px 50px rgba(0, 0, 0, 0.45);
-}
-
-/* Buttons: gold glow on hover and a soft press */
-button {
-  transition: box-shadow 0.3s ease, transform 0.2s ease, filter 0.3s ease;
-}
-button:hover {
-  box-shadow: 0 0 22px var(--gold-glow);
-}
-button:active {
-  transform: scale(0.97);
-}
-
-/* Links and focus rings in gold */
-a { color: var(--gold-2); }
-:focus-visible {
-  outline: 2px solid var(--gold-2);
-  outline-offset: 3px;
-}
-
-/* Sparkle overlay created by script.js */
-#royal-sparkles {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  z-index: 9998;
-}
-
-/* Gentle fade-in once the page is ready */
-body.royal-ready main,
-body.royal-ready .stage {
-  animation: royal-in 0.9s ease both;
-}
-@keyframes royal-in {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 1; transform: none; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-  #royal-sparkles { display: none; }
-}
-
-/* ===== Round 2: damask wallpaper, ornate gold frames, bokeh, share ===== */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.06;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M40 8c6 10 16 14 24 10-6 8-6 18 0 26-8-4-18 0-24 10-6-10-16-14-24-10 6-8 6-18 0-26 8 4 18 0 24-10z' fill='%23f5c451'/%3E%3C/svg%3E");
-  background-size: 80px 80px;
-}
-
-/* Ornate gold frame around photos (added by script.js) */
-.royal-frame {
-  position: relative;
-  display: inline-block;
-  padding: 10px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #ffe9a3 0%, #f5c451 22%, #8a5a12 48%, #ffe9a3 62%, #b7791f 85%, #f5c451 100%);
-  box-shadow:
-    inset 0 0 0 2px #5c3a0c,
-    inset 0 0 0 4px #ffe9a3,
-    0 16px 34px rgba(0, 0, 0, 0.6),
-    0 0 26px rgba(245, 196, 81, 0.25);
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
-  will-change: transform;
-}
-.royal-frame img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 3px;
-}
-.royal-frame:hover {
-  box-shadow:
-    inset 0 0 0 2px #5c3a0c,
-    inset 0 0 0 4px #ffe9a3,
-    0 20px 40px rgba(0, 0, 0, 0.7),
-    0 0 40px rgba(245, 196, 81, 0.55);
-}
-
-/* Bokeh light orbs drifting in the background */
-.royal-bokeh {
-  position: fixed;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 0;
-  background: radial-gradient(circle, rgba(255, 220, 130, 0.55), rgba(245, 196, 81, 0.12) 60%, transparent 70%);
-  filter: blur(2px);
-  animation: bokeh-float 14s ease-in-out infinite alternate;
-}
-@keyframes bokeh-float {
-  from { transform: translate(0, 0) scale(1); opacity: 0.5; }
-  to   { transform: translate(18px, -26px) scale(1.15); opacity: 0.9; }
-}
-
-/* Share button (top-left, gold pill) */
-#royal-share {
-  position: fixed;
-  top: 12px;
-  left: 12px;
-  z-index: 9999;
-  padding: 8px 14px;
-  border-radius: 999px;
-  border: 1px solid rgba(245, 196, 81, 0.6);
-  background: rgba(11, 11, 18, 0.7);
-  color: var(--gold-1, #fff3c4);
-  font: 600 0.8rem/1 system-ui, sans-serif;
-  letter-spacing: 0.02em;
-  cursor: pointer;
-  backdrop-filter: blur(6px);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
-}
-#royal-share:hover { box-shadow: 0 0 20px var(--gold-glow); }
-
-@media (prefers-reduced-motion: reduce) {
-  .royal-bokeh { animation: none; }
-  .royal-frame { transition: none; }
-}
-
-/* ===== Floating cute emojis (added by script.js) ===== */
-.royal-emoji {
-  position: fixed;
-  bottom: -40px;
-  z-index: 1;
-  pointer-events: none;
-  font-size: 1.3rem;
-  opacity: 0;
-  animation-name: emoji-rise;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
-}
-@keyframes emoji-rise {
-  0%   { transform: translate(0, 0) rotate(0deg); opacity: 0; }
-  10%  { opacity: 0.85; }
-  50%  { transform: translate(14px, -50vh) rotate(12deg); }
-  90%  { opacity: 0.85; }
-  100% { transform: translate(-10px, -110vh) rotate(-10deg); opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .royal-emoji { animation: none !important; }
-}
-
-/* ===== Cover letter (cream paper) and teddy bears inside it (added by script.js) ===== */
-.royal-paper {
-  position: relative;
-  background-color: #fffaf0 !important;
-  background-image: repeating-linear-gradient(transparent 0 27px, #e8d9be80 27px 28px) !important;
-  color: #2a1458 !important;
-  border: 2px solid #e9b949 !important;
-  border-radius: 6px !important;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5) !important;
-  padding: 26px 22px 22px !important;
-}
-.royal-paper::before {
-  content: "";
-  position: absolute;
-  top: -10px;
-  left: 50%;
-  width: 74px;
-  height: 20px;
-  transform: translateX(-50%) rotate(-2deg);
-  background: rgba(233, 185, 73, 0.75);
-  border-radius: 3px;
-}
-.royal-paper #letter-greeting {
-  color: #a3123e !important;
-  font-family: 'Great Vibes', cursive;
-}
-.royal-paper #letter-body,
-.royal-paper #letter-body p {
-  color: #2a1458 !important;
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 0.95rem;
-  line-height: 1.8;
-}
-.royal-paper #letter-body::first-letter {
-  float: left;
-  font-size: 2.6em;
-  line-height: 0.9;
-  color: #a3123e;
-  font-weight: 700;
-  margin: 0.05em 0.08em 0 0;
-}
-.royal-paper #letter-signoff {
-  color: #6d28d9 !important;
-  font-family: 'Great Vibes', cursive;
-}
-
-.royal-bear {
-  float: right;
-  width: 84px;
-  height: 84px;
-  margin: -4px -6px 6px 10px;
-  cursor: pointer;
-  animation: bear-bob 3.4s ease-in-out infinite;
-  transform-origin: 50% 100%;
-}
-.royal-bear.sleepy {
-  float: left;
-  margin: 4px 10px 6px -6px;
-  width: 76px;
-  height: 76px;
-  animation-delay: -1.7s;
-}
-.royal-bear svg { width: 100%; height: 100%; display: block; }
-.royal-bear.wiggle { animation: bear-wiggle 0.6s ease; }
-
-@keyframes bear-bob {
-  0%, 100% { transform: translateY(0) rotate(-2deg); }
-  50%      { transform: translateY(-5px) rotate(2deg); }
-}
-@keyframes bear-wiggle {
-  0%, 100% { transform: rotate(0); }
-  25%      { transform: rotate(-9deg) scale(1.06); }
-  75%      { transform: rotate(9deg) scale(1.06); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .royal-bear { animation: none !important; }
-}
-
-/* Letter text: the page writes each paragraph with white text classes, so force dark ink */
-.royal-paper #letter-body p {
-  margin-top: 0.75rem !important;
-  min-height: 1.25rem;
-}
-
-/* ===== Cute trio: sitting cat and hugging teddy (in the page flow, added by script.js) ===== */
-.royal-trio {
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  gap: 10px;
-  margin: 8px auto 6px;
-  width: 100%;
-  max-width: 320px;
-}
-.royal-trio svg {
-  width: 96px;
-  height: 96px;
-  display: block;
-  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.35));
-  animation: trio-bob 3.6s ease-in-out infinite;
-  transform-origin: 50% 100%;
-}
-.royal-trio svg:nth-child(2) { animation-delay: -1.8s; }
-@keyframes trio-bob {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-5px); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .royal-trio svg { animation: none !important; }
-}
-
-/* ===== Picture friends (PNG cut-outs in /images, added by script.js) ===== */
-.royal-pic-row {
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  gap: 12px;
-  margin: 10px auto 6px;
-  width: 100%;
-  max-width: 320px;
-}
-.royal-pic {
-  width: 112px;
-  height: auto;
-  display: block;
-  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.35));
-  animation: pic-bob 3.8s ease-in-out infinite;
-  transform-origin: 50% 100%;
-}
-.royal-pic.small { width: 92px; }
-.royal-pic.delay { animation-delay: -1.9s; }
-.royal-paper .royal-pic-row { margin-top: 12px; }
-.royal-trio img.royal-pic { width: 92px; animation: pic-bob 3.8s ease-in-out infinite; }
-@keyframes pic-bob {
-  0%, 100% { transform: translateY(0) rotate(-1deg); }
-  50%      { transform: translateY(-6px) rotate(1deg); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .royal-pic { animation: none !important; }
-}
-
-/* Emoji fallback when a picture file is not uploaded */
-.royal-pic-fallback {
-  display: inline-block;
-  font-size: 4.5rem;
-  line-height: 1;
-  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.35));
-}
-.royal-pic-fallback.small { font-size: 3.6rem; }
-
-/* ===== Romantic photo frame (sweet rose-gold border with hearts) ===== */
-.romance-photo-frame {
-  border: 3px solid #fda4af;
-  background: linear-gradient(160deg, #3b0a24 0%, #1f0716 100%);
-  box-shadow:
-    0 0 0 3px #fde68a,
-    0 0 0 6px #be185d,
-    0 0 30px rgba(244, 114, 182, 0.55);
-}
-.romance-photo-frame::before,
-.romance-photo-frame::after {
-  content: "\2665";
-  position: absolute;
-  z-index: 30;
-  color: #fb7185;
-  font-size: 18px;
-  text-shadow: 0 0 8px rgba(251, 113, 133, 0.9);
-  pointer-events: none;
-  animation: romance-heart 2.4s ease-in-out infinite;
-}
-.romance-photo-frame::before { top: 6px; left: 8px; }
-.romance-photo-frame::after { bottom: 6px; right: 8px; animation-delay: -1.2s; }
-@keyframes romance-heart {
-  0%, 100% { transform: scale(1); opacity: 0.85; }
-  50% { transform: scale(1.25); opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .romance-photo-frame::before, .romance-photo-frame::after { animation: none; }
-}
-
-/* ===== Top-left header items hidden (back arrow and progress dots) ===== */
-#btn-nav-back, #progress-dots { display: none !important; }
-
-/* ===== Share button removed ===== */
-#royal-share { display: none !important; }
-
-</style>
+  <link rel="stylesheet" href="style.css" />
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
@@ -1013,4 +634,885 @@ body::after {
         <div id="lights-on-reveal" class="hidden w-full flex-col items-center">
           <div id="tiara-wrap" onclick="wearTiara()" class="relative cursor-pointer my-1 transition-transform hover:scale-105 active:scale-95">
             <div id="tiara-halo" class="hidden absolute inset-0 rounded-full border-4 border-sunshine-300 pointer-events-none"></div>
-            <img src="data:image/png;base64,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
+            <img src="tiara.png" alt="Pink and gold butterfly tiara" width="200" height="124" class="tiara-photo mx-auto block" style="width:200px;height:auto;filter:drop-shadow(0 4px 10px rgba(233,185,73,0.6))" />
+          </div>
+          <p id="tiara-status" class="text-[11px] font-semibold text-sunshine-300 mb-3 min-h-[18px]">Tap tiara to crown yourself ✨</p>
+          <div class="animate-bloom my-1">
+            <svg width="176" height="160" viewBox="0 0 200 185" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M100 168 L80 90 M100 168 L100 80 M100 168 L120 90 M100 168 L64 102 M100 168 L136 102" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+              <ellipse cx="58" cy="112" rx="16" ry="8" transform="rotate(-35 58 112)" fill="#2563EB"/>
+              <ellipse cx="142" cy="112" rx="16" ry="8" transform="rotate(35 142 112)" fill="#2563EB"/>
+              <path d="M62 120 L138 120 L114 176 L86 176 Z" fill="#0B0B12" stroke="#F5C451" stroke-width="2.5"/>
+              <rect x="82" y="140" width="36" height="10" rx="5" fill="#FF4FA3"/>
+              <g transform="translate(100, 56)"><circle r="22" fill="#FF4FA3"/><circle r="15" fill="#FF85B3"/><path d="M-8 -4 C-4 -10 6 -10 8 -2 C10 6 -2 10 -6 4" stroke="#FDE047" stroke-width="2" stroke-linecap="round" fill="none"/></g>
+              <g transform="translate(66, 80)"><circle r="19" fill="#2563EB"/><circle r="12" fill="#38BDF8"/><path d="M-6 -3 C-3 -8 5 -8 6 -1 C8 5 -1 8 -5 3" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" fill="none"/></g>
+              <g transform="translate(134, 80)"><circle r="19" fill="#2563EB"/><circle r="12" fill="#38BDF8"/><path d="M-6 -3 C-3 -8 5 -8 6 -1 C8 5 -1 8 -5 3" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" fill="none"/></g>
+              <g transform="translate(83, 102)"><circle r="16" fill="#F5C451"/><circle r="10" fill="#FDE047"/></g>
+              <g transform="translate(117, 102)"><circle r="16" fill="#FF4FA3"/><circle r="10" fill="#FF99CC"/></g>
+            </svg>
+          </div>
+          <button type="button" onclick="goToStage(4)" class="btn-coquette mt-3 px-8 py-3 rounded-full font-bold text-sm sm:text-base flex items-center gap-2 cursor-pointer">
+            <span>Build &amp; Cut Your Cake</span><span>🎂</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 4: STEP-BY-STEP CAKE, SWIPE-DOWN CUT & ONE-BY-ONE CANDLES -->
+    <section id="stage-4" class="stage w-full flex-col items-center text-center">
+      <div class="coquette-card w-full max-w-md rounded-3xl p-7 sm:p-9 flex flex-col items-center relative overflow-hidden">
+        <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-sunshine-300 mb-1">Royal Celebration</p>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white mb-1">Glamorous Birthday Cake 🎂</h2>
+        <p id="cake-prompt" class="text-royal-300 text-xs sm:text-sm mb-2 min-h-[22px]">Tap step-by-step to stack each cake tier &amp; light every candle!</p>
+        <span id="cake-step-badge" class="inline-block px-3 py-0.5 rounded-full bg-royal-800/90 border border-luxgold-400/50 text-[10px] font-semibold tracking-wider uppercase text-sunshine-200 mb-3">
+          Step 0 of 7 • Platter Ready
+        </span>
+        <div id="wish-sparks-layer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+        <div id="cake-wrapper" onclick="handleCakeTap()" class="relative cursor-pointer my-1 transition-transform hover:scale-[1.02] active:scale-[0.98] touch-none">
+          <svg width="232" height="224" viewBox="0 0 230 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="115" cy="202" rx="94" ry="12" fill="#000000" opacity="0.5"/>
+            <ellipse cx="115" cy="198" rx="88" ry="9" fill="#F5C451" stroke="#FDE047" stroke-width="2"/>
+
+            <g id="cake-tier-1" class="opacity-0 transition-all duration-500">
+              <rect x="38" y="146" width="154" height="50" rx="10" fill="#FF4FA3" stroke="#F5C451" stroke-width="2"/>
+              <rect x="38" y="182" width="154" height="10" fill="#162A5C"/>
+              <path d="M38 158 Q50 170 62 158 T86 158 T110 158 T134 158 T158 158 T182 158 L192 158 L192 148 L38 148 Z" fill="#FF99CC"/>
+              <circle cx="56" cy="176" r="3" fill="#FDE047"/><circle cx="84" cy="176" r="3" fill="#FDE047"/>
+              <circle cx="115" cy="176" r="3" fill="#FDE047"/><circle cx="146" cy="176" r="3" fill="#FDE047"/><circle cx="174" cy="176" r="3" fill="#FDE047"/>
+            </g>
+
+            <g id="cake-tier-2" class="opacity-0 transition-all duration-500">
+              <rect x="56" y="102" width="118" height="46" rx="9" fill="#FF85B3" stroke="#F5C451" stroke-width="2"/>
+              <rect x="56" y="136" width="118" height="8" fill="#2563EB"/>
+              <path d="M56 114 Q68 124 80 114 T104 114 T128 114 T152 114 T174 114 L174 104 L56 104 Z" fill="#FDE047" opacity="0.9"/>
+              <path d="M115 128 C106 122 100 130 106 134 C110 136 114 132 115 130 Z" fill="#F5C451"/>
+              <path d="M115 128 C124 122 130 130 124 134 C120 136 116 132 115 130 Z" fill="#F5C451"/>
+              <circle cx="115" cy="129" r="3" fill="#0B0B12"/>
+            </g>
+
+            <g id="cake-tier-3" class="opacity-0 transition-all duration-500">
+              <rect x="76" y="66" width="78" height="38" rx="8" fill="#FF4FA3" stroke="#F5C451" stroke-width="2"/>
+              <path d="M76 76 Q86 85 96 76 T116 76 T136 76 T154 76 L154 68 L76 68 Z" fill="#38BDF8"/>
+            </g>
+
+            <g id="cake-candle-1" class="opacity-0 transition-opacity duration-300">
+              <rect x="96" y="34" width="7" height="32" rx="3" fill="#38BDF8" stroke="#FDE047" stroke-width="1.2"/>
+              <g id="cake-flame-1" class="opacity-0 transition-opacity duration-300">
+                <path class="candle-flame" d="M99.5 16 C103.5 23 104 29 99.5 32 C95 29 95.5 23 99.5 16 Z" fill="#FDE047"/>
+              </g>
+            </g>
+
+            <g id="cake-candle-2" class="opacity-0 transition-opacity duration-300">
+              <rect x="111.5" y="28" width="7" height="38" rx="3" fill="#F5C451" stroke="#FFFFFF" stroke-width="1.2"/>
+              <g id="cake-flame-2" class="opacity-0 transition-opacity duration-300">
+                <path class="candle-flame" d="M115 8 C119.5 17 120 23 115 26 C110 23 110.5 17 115 8 Z" fill="#F5C451"/>
+                <path class="candle-flame" d="M115 14 C117.5 19 118 23 115 25 C112 23 112.5 19 115 14 Z" fill="#FFFFFF"/>
+              </g>
+            </g>
+
+            <g id="cake-candle-3" class="opacity-0 transition-opacity duration-300">
+              <rect x="127" y="34" width="7" height="32" rx="3" fill="#FF4FA3" stroke="#FDE047" stroke-width="1.2"/>
+              <g id="cake-flame-3" class="opacity-0 transition-opacity duration-300">
+                <path class="candle-flame" d="M130.5 16 C134.5 23 135 29 130.5 32 C126 29 126.5 23 130.5 16 Z" fill="#FDE047"/>
+              </g>
+            </g>
+
+            <g id="cake-cut-face" class="opacity-0">
+              <rect x="150" y="146" width="6" height="52" fill="#FFF8EB"/>
+              <rect x="150" y="104" width="5" height="42" fill="#FFF8EB"/>
+            </g>
+            <g id="cake-cut-slice" class="opacity-0">
+              <polygon points="154,148 192,148 182,196 146,196" fill="#FDE047" stroke="#FFF8EB" stroke-width="1.5"/>
+              <polygon points="154,104 174,104 166,146 148,146" fill="#FF85B3" stroke="#FDE047" stroke-width="1.3"/>
+            </g>
+            <line id="cake-swipe-line" x1="150" y1="64" x2="150" y2="198" stroke="#FDE047" stroke-width="3" stroke-linecap="round" class="hidden"/>
+          </svg>
+        </div>
+
+        <div class="mt-4 flex flex-col items-center gap-3 w-full">
+          <button id="btn-cake-step" type="button" onclick="advanceCakeStep()" class="btn-coquette px-8 py-3 rounded-full font-bold text-sm sm:text-base cursor-pointer">
+            Add Bottom Layer 🍰
+          </button>
+          <button id="btn-cut-cake" type="button" onclick="performCakeCut()" class="hidden btn-coquette px-8 py-3 rounded-full font-bold text-sm sm:text-base cursor-pointer">
+            Swipe Down to Cut First Slice 🔪🍰
+          </button>
+          <button id="btn-make-wish" type="button" onclick="blowAndWish()" class="hidden btn-coquette px-8 py-3 rounded-full font-bold text-sm sm:text-base cursor-pointer">
+            Make a Wish &amp; Blow 🎀
+          </button>
+          <button id="btn-cake-next" type="button" onclick="goToStage(5)" class="hidden btn-coquette px-8 py-3 rounded-full font-bold text-sm sm:text-base cursor-pointer">
+            Pop the Luxury Balloons 🎈
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 5 -->
+    <section id="stage-5" class="stage w-full flex-col items-center text-center">
+      <div class="coquette-card w-full max-w-md rounded-3xl p-6 sm:p-8 flex flex-col items-center">
+        <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-sunshine-300 mb-1">Six Sweet Secrets</p>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white mb-1">Pop the Luxury Balloons 🎈</h2>
+        <p id="balloon-counter" class="text-royal-300 text-xs sm:text-sm mb-5">Tap each glossy balloon for a sweet message (0/6 popped)</p>
+        <div id="balloons-grid" class="grid grid-cols-3 gap-3 sm:gap-4 w-full justify-items-center mb-4 min-h-[168px] items-center"></div>
+        <div id="revealed-notes" class="pink-scroll w-full flex flex-col gap-2 max-h-40 overflow-y-auto px-1 mb-4"></div>
+        <button type="button" onclick="goToStage(6)" class="btn-coquette px-8 py-3 rounded-full font-bold text-sm sm:text-base cursor-pointer">Open 3 Mystery Gift Boxes 🎁</button>
+      </div>
+    </section>
+
+    <!-- STAGE 6 -->
+    <section id="stage-6" class="stage w-full flex-col items-center text-center">
+      <div class="coquette-card w-full max-w-md rounded-3xl p-6 sm:p-8 flex flex-col items-center">
+        <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-sunshine-300 mb-1">Just For You</p>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white mb-1">3 Mystery Gift Boxes 🎁</h2>
+        <p class="text-royal-300 text-xs sm:text-sm mb-5">Tap each luxury box to shake it &amp; reveal your hidden surprise!</p>
+        <div id="mystery-boxes-grid" class="grid grid-cols-3 gap-3 w-full mb-5"></div>
+        <div id="mystery-reveal-card" class="hidden w-full rounded-2xl bg-royal-900/90 border-2 border-luxgold-400 p-4 mb-5 shadow-lg note-pop">
+          <div id="mystery-reveal-icon" class="text-4xl mb-1.5"></div>
+          <h3 id="mystery-reveal-title" class="font-serif text-lg font-bold text-sunshine-300"></h3>
+          <p id="mystery-reveal-desc" class="text-xs text-white/90 mt-1 leading-relaxed"></p>
+        </div>
+        <button type="button" onclick="goToStage(7)" class="btn-coquette px-8 py-3 rounded-full font-bold text-sm sm:text-base cursor-pointer">Spin the "Spoil Buji" Wheel 🎡</button>
+      </div>
+    </section>
+
+    <!-- STAGE 7 -->
+    <section id="stage-7" class="stage w-full flex-col items-center text-center">
+      <div class="coquette-card w-full max-w-md rounded-3xl p-6 sm:p-7 flex flex-col items-center">
+        <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-sunshine-300 mb-1">Princess Treats</p>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white mb-1">Spin the "Spoil <span data-recipient>Buji</span>" Wheel 🎡</h2>
+        <p class="text-royal-300 text-xs mb-4">Spin as many times as you like—<span data-sender>Rajesh</span> is spoiling you!</p>
+        <div class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center mb-4">
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 drop-shadow-lg">
+            <svg width="28" height="32" viewBox="0 0 28 32" fill="none">
+              <path d="M14 30 L2 6 C2 2 6 0 14 0 C22 0 26 2 26 6 L14 30 Z" fill="#FDE047" stroke="#0B0B12" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <canvas id="wheel-canvas" width="300" height="300" class="w-full h-full rounded-full shadow-2xl border-4 border-luxgold-400"></canvas>
+          <button id="btn-wheel-center" type="button" onclick="spinWheel()" class="absolute z-10 w-12 h-12 rounded-full bg-velvet-950 border-2 border-luxgold-400 shadow-lg flex items-center justify-center text-lg hover:scale-105 active:scale-95 transition cursor-pointer" aria-label="Spin wheel">🎀</button>
+        </div>
+        <div id="wheel-prize-card" class="hidden w-full rounded-2xl bg-royal-900/90 border-2 border-hotpink-400 p-3.5 mb-4 note-pop">
+          <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-sunshine-300">You Won 🎉</p>
+          <p id="wheel-prize-text" class="font-serif text-lg font-bold text-white mt-0.5"></p>
+          <p class="text-[11px] text-hotpink-300 mt-0.5">Screenshot &amp; send to <span data-sender>Rajesh</span> to claim! 💕</p>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-2.5 w-full">
+          <button id="btn-spin-wheel" type="button" onclick="spinWheel()" class="btn-coquette px-7 py-2.5 rounded-full font-bold text-sm cursor-pointer">Spin for a Surprise! ✨</button>
+          <button type="button" onclick="goToStage(8)" class="px-5 py-2.5 rounded-full bg-royal-800/90 border border-luxgold-400/60 text-luxgold-200 text-sm font-medium hover:bg-royal-500/40 transition cursor-pointer">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 8 -->
+    <section id="stage-8" class="stage w-full flex-col items-center text-center">
+      <div class="coquette-card w-full max-w-md rounded-3xl p-6 sm:p-8 flex flex-col items-center">
+        <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-royal-300 mb-1">Starry Fairy Jar</p>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white mb-1">"Reasons I Adore You" Jar 🏺</h2>
+        <p class="text-hotpink-300 text-xs sm:text-sm mb-4">Tap the starry blue glass jar to pull out a glowing love note</p>
+        <button type="button" onclick="pullJarNote()" class="jar-shimmer relative my-1 cursor-pointer transition-transform hover:scale-105 active:scale-95 focus:outline-none" aria-label="Pull a love note">
+          <svg width="142" height="158" viewBox="0 0 140 156" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="42" y="10" width="56" height="14" rx="5" fill="#F5C451" stroke="#FDE047" stroke-width="2"/>
+            <rect x="48" y="24" width="44" height="8" rx="2" fill="#B48811"/>
+            <path d="M36 38 C24 44 20 58 20 76 L20 126 C20 140 32 148 48 148 L92 148 C108 148 120 140 120 126 L120 76 C120 58 116 44 104 38 Z" fill="rgba(56, 189, 248, 0.22)" stroke="#38BDF8" stroke-width="2.5"/>
+            <rect x="34" y="108" width="28" height="16" rx="5" transform="rotate(-14 34 108)" fill="#FF4FA3" stroke="#FDE047" stroke-width="1.2"/>
+            <rect x="64" y="112" width="30" height="16" rx="5" transform="rotate(12 64 112)" fill="#FDE047" stroke="#FFFFFF" stroke-width="1.2"/>
+            <rect x="48" y="90" width="28" height="16" rx="5" transform="rotate(8 48 90)" fill="#F5C451" stroke="#FFFFFF" stroke-width="1.2"/>
+            <rect x="74" y="86" width="26" height="15" rx="5" transform="rotate(-18 74 86)" fill="#FF85B3" stroke="#FFFFFF" stroke-width="1.2"/>
+            <path d="M44 34 Q70 42 96 34" stroke="#FF4FA3" stroke-width="4" stroke-linecap="round"/>
+            <path d="M70 48 C65 42 57 45 59 51 C61 56 70 61 70 61 C70 61 79 56 81 51 C83 45 75 42 70 48 Z" fill="#FDE047" stroke="#FF4FA3" stroke-width="1.2"/>
+          </svg>
+        </button>
+        <div class="w-full min-h-[96px] mt-2 mb-5 flex items-center justify-center">
+          <div id="jar-note-card" class="w-full rounded-2xl bg-royal-900/90 p-4 border-2 border-luxgold-400/70 shadow-md text-center">
+            <p id="jar-note-index" class="text-[10px] font-semibold uppercase tracking-[0.2em] text-sunshine-300 mb-1">Tap the jar above ✨</p>
+            <p id="jar-note-text" class="font-serif italic text-white text-sm sm:text-base leading-relaxed">"Sweet reasons why you are my favourite person in the world..."</p>
+          </div>
+        </div>
+        <button type="button" onclick="goToStage(9)" class="btn-coquette px-8 py-3 rounded-full font-bold text-sm sm:text-base cursor-pointer">Our Cute Story Timeline 🎀</button>
+      </div>
+    </section>
+
+    <!-- STAGE 9 -->
+    <section id="stage-9" class="stage w-full flex-col items-center text-center">
+      <div class="coquette-card w-full max-w-md rounded-3xl p-6 sm:p-8 flex flex-col items-center">
+        <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-sunshine-300 mb-1">Sweet Milestones</p>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white mb-1">Our Story Timeline 💕</h2>
+        <p class="text-royal-300 text-xs mb-4">Every chapter with you shines brighter than gold</p>
+        <div id="timeline-list" class="pink-scroll relative w-full max-h-[330px] overflow-y-auto pl-6 pr-2 py-2 text-left space-y-4">
+          <div class="absolute left-[15px] top-3 bottom-3 w-0.5 bg-gradient-to-b from-luxgold-400 via-hotpink-500 to-royal-400"></div>
+        </div>
+        <button type="button" onclick="goToStage(10)" class="btn-coquette mt-5 px-8 py-3 rounded-full font-bold text-sm sm:text-base cursor-pointer">Your Birthday Sky • Dec 27, 1998 🌌</button>
+      </div>
+    </section>
+
+    <!-- STAGE 10 -->
+    <section id="stage-10" class="stage w-full flex-col items-center text-center">
+      <div class="coquette-card w-full max-w-md rounded-3xl p-6 sm:p-8 flex flex-col items-center">
+        <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-sunshine-300 mb-1">NASA Astronomy Picture of the Day</p>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white mb-1">The Universe On Dec 27, 1998 🌌</h2>
+        <p class="text-hotpink-300 text-xs sm:text-sm font-serif italic mb-4">M2-9: The Butterfly Nebula 🦋</p>
+
+        <div class="keepsake-protected keepsake-guard-target relative w-full rounded-2xl overflow-hidden bg-black border-2 border-luxgold-400/80 shadow-[0_14px_34px_-10px_rgba(56,189,248,0.4)] mb-4">
+          <img id="birthday-nebula-img" src="./nebula.jpg" alt="M2-9 Butterfly Nebula — December 27, 1998"
+            onerror="this.style.opacity='0.35'"
+            class="w-full max-h-56 object-contain mx-auto block bg-black" />
+        </div>
+
+        <div class="w-full rounded-2xl bg-royal-900/90 border border-luxgold-400/50 p-4 text-left space-y-2.5 mb-4 shadow-inner">
+          <p class="text-[11px] font-bold uppercase tracking-[0.15em] text-sunshine-300">✨ Why This Photo Is Special</p>
+          <p class="text-xs sm:text-[13px] text-white/95 leading-relaxed">
+            This is the real space photo <strong class="text-luxgold-300">NASA</strong> published on <strong class="text-sunshine-200">December 27, 1998</strong>—the exact day you were born, <span data-recipient>Buji</span>!
+          </p>
+          <p class="text-xs sm:text-[13px] text-royal-200 leading-relaxed">
+            Captured by the Hubble Space Telescope about <strong class="text-white">2,100 light-years away</strong>, <strong class="text-hotpink-300">M2-9 (The Butterfly Nebula)</strong> shows two stars orbiting at the center, painting twin glowing butterfly wings across space.
+          </p>
+          <p class="font-script text-2xl text-luxgold-300 text-center pt-1 leading-snug">
+            Even the universe painted butterfly wings on the day you arrived 🦋💕
+          </p>
+        </div>
+
+        <div class="w-full rounded-2xl bg-gradient-to-br from-velvet-950/95 via-royal-900/90 to-hotpink-600/20 border border-hotpink-400/60 p-4 text-left space-y-2 mb-5 shadow-md">
+          <p class="text-[11px] font-bold uppercase tracking-[0.15em] text-hotpink-300">🌍 What Changed On Earth • Dec 27, 1998</p>
+          <p class="text-xs sm:text-[13px] text-white/95 leading-relaxed">
+            While the stars glowed light-years away, the biggest surprise on Earth happened right here: <strong class="text-sunshine-200"><span data-recipient>Buji</span> arrived</strong>, bringing warmth, laughter, and magic into the world that would one day find its way to <span data-sender>Rajesh</span>.
+          </p>
+          <p class="font-script text-2xl text-sunshine-300 text-center pt-0.5 leading-snug">
+            The best thing that ever happened on Earth started with you 🎀✨
+          </p>
+        </div>
+
+        <button type="button" onclick="goToStage(11)" class="btn-coquette px-8 py-3 rounded-full font-bold text-sm sm:text-base cursor-pointer">Play Our Couples Quiz 💘</button>
+      </div>
+    </section>
+
+    <!-- STAGE 11 -->
+    <section id="stage-11" class="stage w-full flex-col items-center text-center">
+      <div class="coquette-card w-full max-w-md rounded-3xl p-6 sm:p-8 flex flex-col items-center">
+        <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-sunshine-300 mb-1">Cute Couples Quiz</p>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white mb-1">How Well Do You Know Us? 💞</h2>
+        <p id="quiz-progress" class="text-royal-300 text-xs mb-4">Question 1 of 4</p>
+        <div id="quiz-card" class="w-full rounded-2xl bg-royal-900/90 border border-luxgold-400/50 p-5 mb-4 shadow-md">
+          <h3 id="quiz-question" class="font-serif text-base sm:text-lg text-white font-semibold mb-4 leading-snug"></h3>
+          <div id="quiz-options" class="flex flex-col gap-2.5"></div>
+        </div>
+        <div id="soulmates-badge" class="hidden w-full rounded-2xl bg-gradient-to-r from-luxgold-500/25 via-hotpink-500/25 to-royal-500/25 border-2 border-luxgold-400 p-4 mb-4 note-pop">
+          <span class="text-3xl">👑💕</span>
+          <h3 class="font-serif text-lg font-bold text-sunshine-300 mt-1">100% Certified Soulmates!</h3>
+          <p class="text-xs text-white/90 mt-0.5"><span data-recipient>Buji</span> &amp; <span data-sender>Rajesh</span> — written in the stars ✨</p>
+        </div>
+        <div id="quiz-reaction" class="hidden w-full rounded-2xl bg-hotpink-500/20 border border-hotpink-400/60 p-3.5 mb-4 text-xs sm:text-sm text-hotpink-100 font-serif italic"></div>
+        <button id="btn-quiz-next" type="button" onclick="nextQuizQuestion()" class="hidden btn-coquette px-8 py-3 rounded-full font-bold text-sm sm:text-base cursor-pointer">Next Question →</button>
+      </div>
+    </section>
+
+    <!-- STAGE 12 -->
+    <section id="stage-12" class="stage w-full flex-col items-center text-center">
+      <div class="coquette-card w-full max-w-md rounded-3xl p-6 sm:p-8 flex flex-col items-center">
+        <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-sunshine-300 mb-1">Luxury Scrapbook</p>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white mb-1">Our Sweetest Memories 📸</h2>
+        <p class="text-royal-300 text-xs mb-5">Swipe through our favourite framed moments 🎀</p>
+        <div id="polaroid-viewport" class="relative w-full flex items-center justify-center py-2 touch-pan-y">
+          <button type="button" onclick="prevPhoto()" aria-label="Previous memory" class="z-20 w-9 h-9 rounded-full bg-velvet-900 border border-luxgold-400 text-luxgold-300 shadow-md flex items-center justify-center hover:bg-royal-800 active:scale-95 transition cursor-pointer mr-2 sm:mr-3 shrink-0 text-lg">‹</button>
+          <div id="polaroid-card" class="polaroid-card keepsake-protected keepsake-guard-target relative w-60 sm:w-64 transform -rotate-1">
+            <div id="polaroid-tape" class="absolute -top-3 left-1/2 -translate-x-1/2 w-24 h-6 bg-luxgold-400/90 border border-white/80 rounded-sm shadow-sm rotate-1 z-10 flex items-center justify-center text-[10px] tracking-widest text-velvet-950 font-bold">★ ♥ ★</div>
+            <span id="polaroid-sticker" class="absolute -bottom-2 -right-2 text-2xl drop-shadow-sm z-10">🎀</span>
+            <div id="polaroid-media" class="frame-ornate w-full h-64 sm:h-72 relative flex items-center justify-center p-2"></div>
+            <p id="polaroid-caption" class="font-script text-2xl sm:text-[26px] text-velvet-950 mt-3 leading-snug px-1"></p>
+          <p id="polaroid-count" class="text-center text-[11px] tracking-[0.3em] uppercase text-roseblush-200 mt-2"></p>
+          </div>
+          <button type="button" onclick="nextPhoto()" aria-label="Next memory" class="z-20 w-9 h-9 rounded-full bg-velvet-900 border border-luxgold-400 text-luxgold-300 shadow-md flex items-center justify-center hover:bg-royal-800 active:scale-95 transition cursor-pointer ml-2 sm:ml-3 shrink-0 text-lg">›</button>
+        </div>
+        <div class="flex items-center justify-center gap-4 mt-4 mb-5">
+          <div id="carousel-dots" class="flex items-center gap-1.5"></div>
+          <button id="btn-slideshow" type="button" onclick="toggleSlideshow()" class="px-3 py-1 rounded-full text-[11px] font-semibold bg-royal-800 border border-luxgold-400/60 text-sunshine-300 hover:bg-royal-500/40 transition cursor-pointer">▶ Slideshow</button>
+        </div>
+        <button type="button" onclick="goToStage(13)" class="btn-coquette px-8 py-3 rounded-full font-bold text-sm sm:text-base cursor-pointer">Scratch Your Love Coupons 🎟️</button>
+      </div>
+    </section>
+
+    <!-- STAGE 13 -->
+    <section id="stage-13" class="stage w-full flex-col items-center text-center">
+      <div class="coquette-card w-full max-w-md rounded-3xl p-6 sm:p-8 flex flex-col items-center">
+        <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-sunshine-300 mb-1">Redeem Anytime</p>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white mb-1">Glitter Love Coupons 🎟️</h2>
+        <p class="text-royal-300 text-xs mb-5">Scratch the shimmering Gold, Pink &amp; Royal Blue foil with your finger!</p>
+        <div id="coupons-container" class="w-full space-y-3.5 mb-5"></div>
+        <button type="button" onclick="goToStage(14)" class="btn-coquette px-8 py-3 rounded-full font-bold text-sm sm:text-base cursor-pointer">Read My Letter &amp; Voice Note 💌</button>
+      </div>
+    </section>
+
+    <!-- STAGE 14 -->
+    <section id="stage-14" class="stage w-full flex-col items-center text-center">
+      <div class="coquette-card w-full max-w-md rounded-3xl p-6 sm:p-8 flex flex-col items-center">
+        <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-sunshine-300 mb-1">From My Heart to Yours</p>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white mb-4">For <span data-recipient>Buji</span>'s Eyes Only 💌</h2>
+        <div id="envelope-container" onclick="openEnvelope()" class="envelope-wrapper relative w-72 h-48 my-3 cursor-pointer group">
+          <div id="envelope-box" class="relative w-full h-full rounded-2xl bg-gradient-to-br from-[#162a5c] to-[#0b0b12] border-2 border-luxgold-400 shadow-2xl overflow-hidden transition-transform duration-300 group-hover:scale-[1.03]">
+            <div class="envelope-flap absolute top-0 left-0 w-full h-28 origin-top">
+              <svg viewBox="0 0 288 112" class="w-full h-full drop-shadow-sm">
+                <path d="M0 0 L144 96 L288 0 Z" fill="#1e3a8a" stroke="#f5c451" stroke-width="1.8"/>
+              </svg>
+            </div>
+            <svg viewBox="0 0 288 192" class="absolute inset-0 w-full h-full pointer-events-none">
+              <path d="M0 192 L120 96 L0 0 Z" fill="#0f1b3d" opacity="0.85"/>
+              <path d="M288 192 L168 96 L288 0 Z" fill="#0f1b3d" opacity="0.85"/>
+              <path d="M0 192 L144 102 L288 192 Z" fill="#0b0b12" stroke="#f5c451" stroke-width="1.2"/>
+            </svg>
+            <div class="wax-seal absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 w-13 h-13 p-2.5 rounded-full bg-gradient-to-br from-[#ff4fa3] to-[#f5c451] shadow-lg flex items-center justify-center border-2 border-sunshine-200">
+              <span class="text-white text-lg">❤️</span>
+            </div>
+            <p class="absolute bottom-3 left-0 right-0 text-center font-script text-2xl text-luxgold-300 z-20">For <span data-recipient>Buji</span> 🎀</p>
+          </div>
+          <p class="text-xs text-sunshine-300 font-medium mt-3 animate-pulse">Tap the gold &amp; pink seal to open your letter 👆</p>
+        </div>
+        <div id="letter-content" class="hidden w-full space-y-4 my-2">
+          <div class="rounded-2xl bg-velvet-950/95 p-5 sm:p-6 text-left border-2 border-luxgold-400/80 shadow-xl">
+            <p id="letter-greeting" class="font-script text-3xl text-luxgold-300 mb-3"></p>
+            <div id="letter-body" class="text-white/95 text-sm leading-relaxed space-y-3 whitespace-pre-line"></div>
+            <p id="letter-signoff" class="font-script text-3xl text-hotpink-400 text-right mt-4"></p>
+          </div>
+          <div class="rounded-2xl bg-gradient-to-br from-royal-800 via-velvet-900 to-hotpink-600/35 border-2 border-luxgold-400 p-4 shadow-lg text-left">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-sunshine-300">📼 Voice Note — Side A 🎀</span>
+              <span id="cassette-status" class="text-[10px] text-royal-300 font-medium">Tap play to listen</span>
+            </div>
+            <div class="rounded-xl bg-velvet-950/90 border border-hotpink-400/50 p-3 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div id="reel-left" class="w-9 h-9 rounded-full border-2 border-luxgold-400 flex items-center justify-center bg-royal-900">
+                  <div class="w-3.5 h-3.5 rounded-full border border-sunshine-300 border-dashed"></div>
+                </div>
+                <div class="h-2 w-10 bg-royal-900 rounded-full overflow-hidden border border-royal-400/30">
+                  <div id="cassette-bar" class="h-full w-0 bg-gradient-to-r from-hotpink-500 via-sunshine-300 to-royal-400 transition-all duration-300"></div>
+                </div>
+                <div id="reel-right" class="w-9 h-9 rounded-full border-2 border-hotpink-400 flex items-center justify-center bg-royal-900">
+                  <div class="w-3.5 h-3.5 rounded-full border border-royal-300 border-dashed"></div>
+                </div>
+              </div>
+              <button id="btn-voice-play" type="button" onclick="toggleVoiceNote()" class="px-4 py-2 rounded-full btn-coquette text-xs font-bold flex items-center gap-1.5 cursor-pointer shrink-0">
+                <span id="voice-play-icon">▶</span><span>Play</span>
+              </button>
+            </div>
+            <p class="text-[11px] italic text-luxgold-200 mt-2 text-center font-serif">"A sweet birthday wish just for you, <span data-recipient>Buji</span> 💕"</p>
+          </div>
+        </div>
+        <button id="btn-letter-next" type="button" onclick="goToStage(15)" class="hidden btn-coquette mt-4 px-8 py-3 rounded-full font-bold text-sm sm:text-base cursor-pointer">Wish Lanterns &amp; Reels 🏮</button>
+      </div>
+    </section>
+
+    <!-- STAGE 15 -->
+    <section id="stage-15" class="stage w-full flex-col items-center text-center">
+      <div class="coquette-card w-full max-w-md rounded-3xl p-6 sm:p-8 flex flex-col items-center">
+        <span class="inline-block px-4 py-1 rounded-full bg-royal-800/80 border border-luxgold-400 text-sunshine-300 text-[11px] font-semibold tracking-[0.18em] uppercase mb-2">Happily Ever After 🎀</span>
+        <h1 class="font-script text-4xl sm:text-5xl text-luxgold-300 leading-tight mb-1">Happy Birthday, <span data-recipient>Buji</span> ❤️</h1>
+        <div id="finale-video-card" class="relative w-full rounded-3xl bg-gradient-to-b from-[#1a1030] via-[#0f172a] to-[#1e1024] border-2 border-luxgold-400 p-3.5 sm:p-4 mb-4 shadow-[0_18px_40px_-10px_rgba(255,79,163,0.42)] text-left transition-all duration-500">
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-3.5 py-0.5 rounded-full bg-gradient-to-r from-hotpink-500 via-luxgold-400 to-hotpink-500 text-velvet-950 text-[10px] font-bold tracking-[0.18em] uppercase shadow-md border border-sunshine-200 whitespace-nowrap">
+            🎀 Royal Cinema Keepsake 🎀
+          </div>
+          <div class="flex items-center justify-between mt-1.5 mb-2.5 px-1">
+            <span class="text-[10px] font-bold uppercase tracking-[0.15em] text-hotpink-300">💕 Our Love Reels</span>
+            <span id="finale-video-status" class="text-[10px] text-sunshine-300 font-medium">Clip 1 of 2 • Tap play</span>
+          </div>
+          <div class="flex items-center gap-2 mb-3">
+            <button id="btn-clip-1" type="button" onclick="selectFinaleVideo(0, true)"
+              class="flex-1 py-1.5 rounded-full text-[11px] font-bold bg-gradient-to-r from-hotpink-500 to-luxgold-400 text-velvet-950 border border-sunshine-200 shadow transition cursor-pointer">
+              🎬 Clip 1 • Sweet Moments
+            </button>
+            <button id="btn-clip-2" type="button" onclick="selectFinaleVideo(1, true)"
+              class="flex-1 py-1.5 rounded-full text-[11px] font-semibold bg-royal-800/80 text-luxgold-200 border border-luxgold-400/50 hover:bg-royal-500/40 transition cursor-pointer">
+              ✨ Clip 2 • Forever Us
+            </button>
+          </div>
+          <div id="finale-video-frame" class="keepsake-protected keepsake-guard-target relative p-1.5 rounded-2xl bg-gradient-to-tr from-hotpink-500/70 via-luxgold-400/90 to-royal-400/70 shadow-[0_0_25px_rgba(245,196,81,0.3)]">
+            <span class="absolute -top-2 -left-2 z-20 text-base drop-shadow pointer-events-none">💖</span>
+            <span class="absolute -top-2 -right-2 z-20 text-base drop-shadow pointer-events-none">✨</span>
+            <span class="absolute -bottom-2 -left-2 z-20 text-base drop-shadow pointer-events-none">🌹</span>
+            <span class="absolute -bottom-2 -right-2 z-20 text-base drop-shadow pointer-events-none">🎀</span>
+            <div class="relative w-full rounded-xl overflow-hidden bg-velvet-950 border border-sunshine-200/70">
+              <video id="finale-video-el" src="./video.mp4" controls controlsList="nodownload noplaybackrate" disablePictureInPicture playsinline preload="metadata" class="w-full max-h-64 rounded-xl bg-black object-contain block"></video>
+            </div>
+          </div>
+          <p id="finale-video-caption" class="font-script text-2xl text-luxgold-300 text-center mt-2.5 leading-snug">
+            Every second with you feels like a fairy tale 💕
+          </p>
+        </div>
+        <p class="text-royal-300 text-xs mb-3">Tap the starry black-and-blue sky to release glowing Gold &amp; Yellow wish lanterns!</p>
+        <div id="lantern-sky" onclick="releaseLantern(event)" class="relative w-full h-64 rounded-2xl bg-gradient-to-b from-[#0b0b12] via-[#0f1b3d] to-[#162a5c] border-2 border-luxgold-400/70 overflow-hidden cursor-pointer mb-4 shadow-inner flex items-center justify-center p-2">
+          <img id="lantern-bg-photo" src="./photo2.jpg" alt="Favourite memory backdrop"
+            onerror="this.style.display='none'"
+            class="relative z-[1] max-w-full max-h-full w-auto h-auto object-contain opacity-80 pointer-events-none rounded-xl block" />
+          <div class="absolute inset-0 bg-gradient-to-b from-[#0b0b12]/50 via-[#0f1b3d]/40 to-[#162a5c]/60 pointer-events-none"></div>
+          <div class="absolute inset-0 pointer-events-none opacity-95">
+            <span class="absolute top-5 left-8 text-sunshine-300 text-[10px] animate-pulse">✦</span>
+            <span class="absolute top-10 right-12 text-hotpink-400 text-xs animate-pulse" style="animation-delay:0.5s">✦</span>
+            <span class="absolute top-20 left-1/3 text-royal-300 text-[9px] animate-pulse" style="animation-delay:1s">★</span>
+            <span class="absolute top-7 left-2/3 text-luxgold-300 text-[10px] animate-pulse" style="animation-delay:1.4s">✦</span>
+          </div>
+          <div class="absolute bottom-2 left-1/2 -translate-x-1/2 pointer-events-none flex flex-col items-center z-10"><span class="text-4xl drop-shadow-lg">🧸🎁</span></div>
+          <div id="lantern-hint" class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none px-4 pb-8 z-10">
+            <span class="text-2xl mb-1">🏮</span>
+            <p class="text-xs text-sunshine-200 font-medium">Tap anywhere to send a golden wish up to the stars</p>
+          </div>
+        </div>
+        <p id="finale-reply" class="text-hotpink-300 text-xs sm:text-sm italic font-serif mb-4 min-h-[20px]">Forever &amp; always yours, <span data-sender>Rajesh</span> 💕</p>
+        <div class="flex flex-col sm:flex-row items-center gap-2.5 w-full justify-center mb-3">
+          <a href="https://www.amazon.in/gcx/-/ty/404-5568474-8156365/piohprnlqlpsqo" target="_blank" rel="noopener noreferrer" class="btn-coquette w-full sm:w-auto px-6 py-3 rounded-full font-bold text-sm cursor-pointer no-underline text-center">Unwrap your gift from <span data-sender>Rajesh</span> 🎁</a>
+        </div>
+        <div class="flex flex-col sm:flex-row items-center gap-2.5 w-full justify-center mb-3">
+          <button type="button" onclick="sendKissShower()" class="btn-coquette w-full sm:w-auto px-6 py-3 rounded-full font-bold text-sm cursor-pointer">Send <span data-sender>Rajesh</span> a Kiss 💋</button>
+          <button type="button" onclick="launchFireworksShow()" class="w-full sm:w-auto px-5 py-3 rounded-full font-semibold text-sm text-sunshine-300 bg-royal-800 border border-luxgold-400 hover:bg-royal-500/40 transition cursor-pointer">Fireworks 🎆</button>
+        </div>
+        <button type="button" onclick="goToStage(16)" class="btn-coquette w-full sm:w-auto px-7 py-2.5 rounded-full font-bold text-xs sm:text-sm cursor-pointer mb-2">
+          Red Carpet Grand Finale ✨🥂
+        </button>
+        <button type="button" onclick="replaySurprise()" class="text-xs text-royal-300 hover:text-luxgold-300 underline underline-offset-4 mt-1 cursor-pointer">Replay from the Beginning ↺</button>
+      </div>
+    </section>
+
+    <!-- STAGE 16: RED CARPET OPENING FRAME, POP-UP STARS & BALLOONS + CHEERS -->
+    <section id="stage-16" class="stage w-full flex-col items-center text-center">
+      <div class="coquette-card w-full max-w-md rounded-3xl p-6 sm:p-8 flex flex-col items-center relative overflow-hidden">
+        <span class="inline-block px-4 py-1 rounded-full bg-red-950/90 border border-luxgold-400 text-sunshine-300 text-[11px] font-semibold tracking-[0.18em] uppercase mb-2">
+          🥂 Red Carpet Finale ✨
+        </span>
+
+        <h1 class="font-script text-4xl sm:text-5xl text-luxgold-300 leading-tight mb-1">
+          Cheers &amp; Happiest Birthday to You, My Dear <span data-recipient>Buji</span>!
+        </h1>
+        <p class="text-hotpink-200 text-sm sm:text-base mt-1 mb-4">
+          🎂🍻✨🎈🌟😍🎉🥂🍺❤️😘🎊
+        </p>
+
+        <div id="carpet-stage-box" onclick="openCarpetFrame(event)"
+          class="relative w-full rounded-2xl border-2 border-luxgold-400 bg-gradient-to-b from-[#1e0b16] via-[#2b0914] to-[#0b0b12] p-4 mb-4 overflow-hidden cursor-pointer shadow-[0_18px_45px_-10px_rgba(225,29,116,0.45)]">
+
+          <div id="carpet-popups-layer" class="relative w-full h-72 flex items-center justify-center">
+            <button type="button" onclick="popCarpetBadge(event, '🌟')" style="animation-delay: 0.05s;"
+              class="carpet-popup absolute top-1 left-2 z-20 text-2xl sm:text-3xl hover:scale-125 transition cursor-pointer" title="Pop star">🌟</button>
+            <button type="button" onclick="popCarpetBadge(event, '🎈')" style="animation-delay: 0.15s;"
+              class="carpet-popup absolute top-0 left-1/4 z-20 text-2xl sm:text-3xl hover:scale-125 transition cursor-pointer" title="Pop balloon">🎈</button>
+            <button type="button" onclick="popCarpetBadge(event, '✨')" style="animation-delay: 0.25s;"
+              class="carpet-popup absolute top-0 right-1/4 z-20 text-2xl sm:text-3xl hover:scale-125 transition cursor-pointer" title="Pop sparkle">✨</button>
+            <button type="button" onclick="popCarpetBadge(event, '🎈')" style="animation-delay: 0.35s;"
+              class="carpet-popup absolute top-1 right-2 z-20 text-2xl sm:text-3xl hover:scale-125 transition cursor-pointer" title="Pop balloon">🎈</button>
+            <button type="button" onclick="popCarpetBadge(event, '⭐')" style="animation-delay: 0.45s;"
+              class="carpet-popup absolute bottom-3 left-2 z-20 text-2xl hover:scale-125 transition cursor-pointer" title="Pop star">⭐</button>
+            <button type="button" onclick="popCarpetBadge(event, '🎉')" style="animation-delay: 0.55s;"
+              class="carpet-popup absolute bottom-3 right-2 z-20 text-2xl hover:scale-125 transition cursor-pointer" title="Pop party">🎉</button>
+
+            <div class="red-carpet-runner absolute inset-x-10 sm:inset-x-14 top-6 bottom-0 rounded-t-2xl border-x-2 border-t-2 border-luxgold-400/80 opacity-90 pointer-events-none"></div>
+
+            <div class="keepsake-protected keepsake-guard-target relative z-10 w-56 sm:w-64 romance-photo-frame rounded-2xl overflow-hidden bg-velvet-950 shadow-2xl">
+              <img id="carpet-photo-img" src="./photo1.jpg" alt="My dear Buji on the red carpet"
+                onerror="handlePhotoFallback(this, 'sunset')"
+                class="w-full h-auto block" style="max-height:62vh;object-fit:contain" />
+            </div>
+          </div>
+
+          <p id="carpet-frame-hint" class="relative z-10 text-[11px] text-sunshine-200 font-medium mt-2">
+            Tap the middle frame to swing open your photo &amp; pop stars &amp; balloons ✨
+          </p>
+        </div>
+
+        <p id="cheers-message" class="font-serif italic text-hotpink-200 text-xs sm:text-sm mb-4 min-h-[22px]">
+          Cheers to my dear <span data-recipient>Buji</span> — forever loved by <span data-sender>Rajesh</span> 🥂❤️
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center gap-2.5 w-full justify-center mb-2">
+          <button type="button" onclick="triggerCheersCelebration()"
+            class="btn-coquette w-full sm:w-auto px-7 py-3 rounded-full font-bold text-sm cursor-pointer">
+            Cheers, My Dear Buji! 🍻🥂
+          </button>
+          <button type="button" onclick="launchFireworksShow()"
+            class="w-full sm:w-auto px-5 py-3 rounded-full font-semibold text-sm text-sunshine-300 bg-royal-800 border border-luxgold-400 hover:bg-royal-500/40 transition cursor-pointer">
+            Grand Fireworks 🎆
+          </button>
+        </div>
+
+        <button type="button" onclick="replaySurprise()" class="text-xs text-royal-300 hover:text-luxgold-300 underline underline-offset-4 mt-1 cursor-pointer">
+          Replay from the Beginning ↺
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative z-20 pb-4 text-[11px] text-luxgold-200/75 font-medium">
+    Made with endless love for <span data-recipient>Buji</span>, by <span data-sender>Rajesh</span> 🎀
+  </footer>
+
+  <button id="btn-open-personalise" type="button" onclick="openPersonaliseDrawer()"
+    class="fixed bottom-4 left-4 z-30 w-9 h-9 rounded-full bg-velvet-900/90 hover:bg-royal-800 backdrop-blur-md border border-luxgold-400 text-sunshine-300 flex items-center justify-center text-sm shadow-lg transition cursor-pointer"
+    title="Personalise photos, letter, voice note & music" aria-label="Personalise surprise">✨</button>
+
+  <button id="btn-compliment" type="button" onclick="popSecretCompliment()"
+    class="fixed bottom-4 right-4 z-30 px-3 py-2 rounded-full bg-velvet-900/90 hover:bg-royal-800 backdrop-blur-md border border-hotpink-400 text-hotpink-100 flex items-center gap-1.5 text-xs font-semibold shadow-lg transition hover:scale-105 active:scale-95 cursor-pointer"
+    title="Tap for a secret compliment"><span>🦋</span><span class="hidden sm:inline">Tap me</span></button>
+
+  <div id="personalise-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm p-0 sm:p-4">
+    <div class="coquette-card w-full sm:max-w-lg max-h-[88dvh] rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 flex flex-col overflow-hidden text-white">
+      <div class="flex items-center justify-between pb-3 border-b border-luxgold-400/30">
+        <div>
+          <h3 class="font-serif text-xl text-luxgold-300 font-bold">Personalise Surprise ✨</h3>
+          <p class="text-[11px] text-royal-300">Photos auto-compress to stay lightweight for GitHub</p>
+        </div>
+        <button type="button" onclick="closePersonaliseDrawer()" class="w-8 h-8 rounded-full bg-royal-800 text-luxgold-300 hover:bg-hotpink-500/40 flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+      <div class="pink-scroll flex-1 overflow-y-auto py-4 space-y-4 pr-1 text-left">
+        <div class="p-3.5 rounded-2xl bg-royal-900/80 border border-luxgold-400/40 grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold text-sunshine-300 mb-1">Recipient Name</label>
+            <input id="edit-recipient" type="text" class="w-full rounded-xl bg-velvet-950 border border-royal-400/40 px-3 py-2 text-xs text-white focus:outline-none focus:border-luxgold-400" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-sunshine-300 mb-1">Your Name (Sign-off)</label>
+            <input id="edit-sender" type="text" class="w-full rounded-xl bg-velvet-950 border border-royal-400/40 px-3 py-2 text-xs text-white focus:outline-none focus:border-luxgold-400" />
+          </div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-royal-900/80 border border-luxgold-400/40 space-y-3">
+          <div>
+            <p class="text-xs font-semibold text-sunshine-300 mb-1.5">📼 Custom Voice Note (Cassette Player)</p>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="px-3.5 py-1.5 rounded-full bg-hotpink-500/25 border border-hotpink-400 text-xs text-hotpink-100 font-medium cursor-pointer hover:bg-hotpink-500/40 transition">
+                Upload Voice Note
+                <input type="file" accept="audio/*" class="hidden" onchange="handleCustomVoiceNote(event)" />
+              </label>
+              <span id="custom-voice-status" class="text-[11px] text-royal-300">Linked: Buji.mp3</span>
+            </div>
+          </div>
+          <div class="pt-2 border-t border-luxgold-400/20">
+            <p class="text-xs font-semibold text-sunshine-300 mb-1.5">🎵 Custom Background Music (Optional MP3)</p>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="px-3.5 py-1.5 rounded-full bg-royal-800 border border-royal-400 text-xs text-royal-300 font-medium cursor-pointer hover:bg-royal-500/40 transition">
+                Upload MP3 / Audio
+                <input type="file" accept="audio/*" class="hidden" onchange="handleCustomMP3(event)" />
+              </label>
+              <span id="custom-mp3-status" class="text-[11px] text-royal-300">Linked: Excuses — AP Dhillon</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <p class="text-xs font-semibold text-sunshine-300">📸 Polaroid Scrapbook &amp; Lantern Photo</p>
+            <label class="px-2.5 py-1 rounded-full bg-royal-800 border border-luxgold-400/60 text-[10px] text-sunshine-200 font-medium cursor-pointer hover:bg-royal-500/40">
+              Change Teddy Box Photo
+              <input type="file" accept="image/*" class="hidden" onchange="handleLanternPhotoFile(event)" />
+            </label>
+          </div>
+          <div id="personalise-photos-list" class="space-y-3"></div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-royal-900/80 border border-luxgold-400/40 space-y-2">
+          <p class="text-xs font-semibold text-sunshine-300">💌 Personal Love Letter</p>
+          <textarea id="edit-letter-body" rows="6" class="w-full rounded-xl bg-velvet-950 border border-royal-400/40 p-2.5 text-xs text-white focus:outline-none focus:border-luxgold-400"></textarea>
+        </div>
+      </div>
+      <div class="pt-3 border-t border-luxgold-400/30 flex flex-col sm:flex-row gap-2">
+        <button type="button" onclick="applyPersonaliseChanges()" class="flex-1 py-2.5 rounded-full bg-royal-800 border border-luxgold-400/60 text-xs font-semibold text-luxgold-200 hover:bg-royal-500/40 transition cursor-pointer">Apply Changes</button>
+        <button type="button" onclick="downloadReadyToShareFile()" class="flex-1 btn-coquette py-2.5 rounded-full text-xs font-bold cursor-pointer">💾 Download index.html</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-box"
+    class="fixed bottom-16 left-1/2 -translate-x-1/2 translate-y-24 opacity-0 z-50 px-5 py-2.5 rounded-full bg-velvet-950 border-2 border-luxgold-400 text-sunshine-300 text-xs sm:text-sm font-semibold shadow-2xl flex items-center gap-2 pointer-events-none transition-all duration-300 whitespace-nowrap max-w-[92vw] truncate">
+    <span id="toast-text">Certified Princess 👑</span>
+  </div>
+
+  <script id="embedded-keepsake-data" type="application/json">
+    {
+      "recipient": "Buji",
+      "sender": "Rajesh",
+      "memories": [
+        {
+          "url": "./photo1.jpg",
+          "caption": "Where it all began — our first meet in Mumbai",
+          "fallback": "sunset",
+          "sticker": "🌊"
+        },
+        {
+          "url": "./photo2.jpg",
+          "caption": "Caught a flight to Hyderabad just to see that smile",
+          "fallback": "roses",
+          "sticker": "✈️"
+        },
+        {
+          "url": "./photo3.jpg",
+          "caption": "Miles apart, but always right next to my heart",
+          "fallback": "coffee",
+          "sticker": "🎀"
+        },
+        {
+          "url": "./photo4.jpg",
+          "caption": "Under the same starry sky, from city to city",
+          "fallback": "starry",
+          "sticker": "🌙"
+        },
+        {
+          "url": "./photo5.jpg",
+          "caption": "Every laugh with you is my favourite memory",
+          "fallback": "bouquet",
+          "sticker": "🌸"
+        },
+        {
+          "url": "./photo6.jpg",
+          "caption": "To many more flights, cities & birthdays together",
+          "fallback": "candle",
+          "sticker": "💖"
+        },
+        {
+          "url": "./photo7.jpg",
+          "caption": "The smile that makes every mile worth it",
+          "fallback": "sunset",
+          "sticker": "✨"
+        },
+        {
+          "url": "./photo8.jpg",
+          "caption": "My favourite moments are always the ones with you",
+          "fallback": "roses",
+          "sticker": "🌹"
+        },
+        {
+          "url": "./photo9.jpg",
+          "caption": "Holding onto these little memories forever",
+          "fallback": "starry",
+          "sticker": "🦋"
+        },
+        {
+          "url": "./photo10.jpg",
+          "caption": "Forever my Princess Buji, today & always",
+          "fallback": "bouquet",
+          "sticker": "👑"
+        },
+        {
+          "url": "./photo11.jpg",
+          "caption": "Every little detail with you stays in my heart",
+          "fallback": "candle",
+          "sticker": "💕"
+        },
+        {
+          "url": "./photo12.jpg",
+          "caption": "From city to city, you are always my favourite view",
+          "fallback": "sunset",
+          "sticker": "🌆"
+        },
+        {
+          "url": "./photo13.jpg",
+          "caption": "Sweetest laughter and the brightest days",
+          "fallback": "roses",
+          "sticker": "🌸"
+        },
+        {
+          "url": "./photo14.jpg",
+          "caption": "Counting down to every next moment together",
+          "fallback": "starry",
+          "sticker": "🌙"
+        },
+        {
+          "url": "./photo15.jpg",
+          "caption": "Here is to our story shining brighter every year",
+          "fallback": "bouquet",
+          "sticker": "🎀"
+        }
+      ],
+      "letterBody": "Happy Birthday, my sweetest princess! Even when we're miles apart, you are the closest thing to my heart every single second of the day.\n\nThank you for being my calm in the chaos, my favourite laugh, and the prettiest chapter of my life. I adore everything about you—your sparkling smile, your kind heart, and the magic you bring into my world.\n\nAfter my mother, it has always been you, my dear. I love you with that same pure, endless care—happy birthday, Buji.\n\nToday I wish you endless happiness, warm hugs, and every single dream your heart holds. I can't wait to spoil you on all our birthdays to come.",
+      "customAudioData": "./AP_Dhillon_Gurinder_Gill_Intense_-_Excuses_%28mp3.pm%29.mp3",
+      "customAudioName": "Excuses — AP Dhillon",
+      "customVoiceData": "./Buji.mp3",
+      "customVoiceName": "Buji.mp3"
+    }
+  </script>
+
+  <script>
+    const KEEPSAKE = JSON.parse(document.getElementById('embedded-keepsake-data').textContent);
+    const TOTAL_STAGES = 16;
+    let currentStage = 1, lightsTurnedOn = false, cakeStep = 0, cakeCutDone = false, wishMade = false, poppedCount = 0;
+    let jarNoteIdx = -1, quizIdx = 0, currentPhotoIdx = 0, slideshowTimer = null;
+    let couponsInitialized = false, voicePlaying = false, voiceFallbackTimer = null, resumeMusicAfterVoice = false; let resumeMusicAfterVideo = false; let isSlideshowMusicPlaying = false, resumeMusicAfterSlideshow = false, activeSlideshowPart = 1;
+    let carpetFrameOpened = false;
+
+    const SECRET_COMPLIMENTS = [
+      "Certified Princess 👑", "Prettiest smile in the world 💕", "Rajesh's favourite person 🎀",
+      "100% pure magic & grace ✨", "Cutest laugh ever 🦋", "Deserves all the spoiling today 🛍️", "My favourite notification 💌"
+    ];
+    const PEARL_BALLOONS = [
+      { color: '#F5C451', speckle: '#FFFFFF', text: 'You are my favourite notification, every single day 💌' },
+      { color: '#FDE047', speckle: '#FF4FA3', text: 'My heart still skips a beat whenever you smile ✨' },
+      { color: '#FF4FA3', speckle: '#FDE047', text: 'Distance means nothing when you mean everything 🌙' },
+      { color: '#2563EB', speckle: '#FDE047', text: 'Every cute love song reminds me of you 🎵' },
+      { color: '#0B0B12', speckle: '#F5C451', text: "You're my safe place and my prettiest adventure 🌸" },
+      { color: '#38BDF8', speckle: '#FFFFFF', text: "I'd choose you in every single lifetime ❤️" }
+    ];
+    const MYSTERY_GIFTS = [
+      { id: 0, boxColor: '#F43F5E', ribbon: '#FDE68A', border: '#FFE4E6', icon: '💖', title: 'Sparkling Heart Locket', desc: 'Engraved inside: "Forever Yours — R ❤️ B". Close to your heart, always!' },
+      { id: 1, boxColor: '#A855F7', ribbon: '#F9A8D4', border: '#FBCFE8', icon: '🧸🌹', title: 'Plush Teddy & Royal Roses', desc: 'A giant cuddly teddy bear holding a fresh bouquet of pink & blue roses just for you!' },
+      { id: 2, boxColor: '#9F1239', ribbon: '#FCD34D', border: '#FDA4AF', icon: '👑🛍️', title: 'VIP Princess Pamper & Shopping Pass', desc: 'Golden Ticket valid anytime: Zero limits on pampering, cute outfits, and princess treatment!' }
+    ];
+    const WHEEL_SLICES = [
+      { label: 'Shopping Spree 🛍️', color: '#FF4FA3', text: '#FFFFFF' },
+      { label: 'Ice Cream Date 🍨', color: '#F5C451', text: '#0B0B12' },
+      { label: 'Spa & Pamper Day 💅', color: '#162A5C', text: '#FDE047' },
+      { label: 'Candlelight Dinner 🍝', color: '#FDE047', text: '#0B0B12' },
+      { label: 'Unlimited Hugs 💋', color: '#0B0B12', text: '#FF85B3' },
+      { label: 'Surprise Gift 🎁', color: '#2563EB', text: '#FFFFFF' },
+      { label: 'Coffee & Cake 🧁', color: '#FF69B4', text: '#FFFFFF' },
+      { label: 'Movie Night 🎬', color: '#F5C451', text: '#0B0B12' }
+    ];
+    const JAR_REASONS = [
+      "After my mother, it has always been you, my dear. I love you with that same pure, endless care—happy birthday, Buji.",
+      "The way your smile instantly makes even my toughest day feel lighter.",
+      "How effortlessly you turn ordinary moments into my favourite fairy-tale memories.",
+      "Your kindness, your warmth, and the gentle way you care for everyone around you.",
+      "The sound of your laugh—it's genuinely my favourite melody in the world.",
+      "How you always know the exact words to make me feel understood.",
+      "Our late-night talks where time completely disappears.",
+      "Your grace and strength, even when things get hectic.",
+      "How talking to you feels like coming home, no matter how far apart we are.",
+      "The way you get excited about cute little things—it's the most adorable thing ever.",
+      "Because loving you makes me want to be the best version of myself.",
+      "Every single inside joke we share that nobody else would ever understand.",
+      "Simply because you are you—and there is nobody else like you in this world."
+    ];
+    const TIMELINE_EVENTS = [
+      { date: 'Chapter 01', icon: '🌊', title: 'First Meet in Mumbai', desc: 'Where our story truly came alive—meeting you in Mumbai turned every single moment into pure magic.' },
+      { date: 'Chapter 02', icon: '✈️', title: 'Flying to Hyderabad for You', desc: 'Boarded a flight straight to Hyderabad just to see you again—every mile in the sky was completely worth it.' },
+      { date: 'Chapter 03', icon: '🌙', title: 'Late-Night Conversations', desc: 'Even across different cities, hours felt like minutes talking about everything and nothing under the same starry sky.' },
+      { date: 'Chapter 04', icon: '💖', title: 'Every Laugh in Between', desc: 'From Mumbai to Hyderabad and every little inside joke since—you live rent-free in my heart.' },
+      { date: 'Today', icon: '👑', title: 'Princess Buji’s Birthday!', desc: 'Celebrating the most wonderful girl in my life. Here is to many more flights, cities, and birthdays together!' }
+    ];
+    const QUIZ_DATA = [
+      { q: "What's my absolute favourite thing about you?", options: [
+        { text: "Your smile that lights up my whole day ✨", reaction: "100% yes! One smile from you and I'm completely melted ❤️" },
+        { text: "Your kind, caring heart 💖", reaction: "Always! Your heart is the purest thing about you 🌸" },
+        { text: "Your adorable laugh 😊", reaction: "Guilty! I'd tell silly jokes all day just to hear it 😂💕" },
+        { text: "Honestly, everything about you 🎀", reaction: "Ding ding ding! Every single bit of you is my favourite 💕" }
+      ]},
+      { q: "What's our ideal cozy date together?", options: [
+        { text: "Late-night ice cream & long talks 🍨", reaction: "Yes! Bonus points if we lose track of time talking ✨" },
+        { text: "Movie night with snacks & cuddles 🎬", reaction: "You pick the movie, I'll bring all your favourite snacks 🍿❤️" },
+        { text: "Cute café date with coffee & cake 🧁", reaction: "Aesthetic photos + sweet treats + you? Perfection! 🎀" }
+      ]},
+      { q: "How much do I miss you when we're apart?", options: [
+        { text: "More than words can ever say 💌", reaction: "Every single hour, every single day ❤️" },
+        { text: "To the moon and back, twice 🌙", reaction: "Make that ten times—and still counting! ✨" },
+        { text: "Every time my phone buzzes hoping it's you 📱", reaction: "Caught me! You're always my favourite notification 💕" }
+      ]},
+      { q: "Who is the luckiest person on earth today?", options: [
+        { text: "Me, because I get to love you ❤️", reaction: "That's the absolute truth—I'm the luckiest to have you 💖" },
+        { text: "Both of us, because we have each other ✨", reaction: "Forever grateful for us. Happy Birthday, Princess! 👑❤️" }
+      ]}
+    ];
+    const COUPONS_DATA = [
+      { id: 0, icon: '🍦', title: 'One Free Midnight Craving Run', sub: 'Any flavour, any time — Rajesh delivers!' },
+      { id: 1, icon: '🧸', title: 'Unlimited Back Rubs & Cuddles', sub: 'Redeemable whenever you need extra love' },
+      { id: 2, icon: '💐', title: 'A Surprise Date Planned 100% By Rajesh', sub: 'Just dress up cute & let me handle everything' }
+    ];
+    const LANTERN_WISHES = [
+      "Endless happiness ✨", "Always together ❤️", "All your dreams come true 🌙",
+      "A lifetime of smiles 💖", "Warm hugs soon 🎀", "Forever my princess 👑"
+    ];
+
+    function syncNames() {
+      document.title = `Happy Birthday, Princess ${KEEPSAKE.recipient} 🎀`;
+      document.querySelectorAll('[data-recipient]').forEach(el => { el.textContent = KEEPSAKE.recipient; });
+      document.querySelectorAll('[data-sender]').forEach(el => { el.textContent = KEEPSAKE.sender; });
+      const svgRecip = document.getElementById('svg-recipient-text');
+      if (svgRecip) svgRecip.textContent = KEEPSAKE.recipient;
+      const carpetImg = document.getElementById('carpet-photo-img');
+      if (carpetImg && KEEPSAKE.memories && KEEPSAKE.memories[0] && KEEPSAKE.memories[0].url) {
+        carpetImg.src = KEEPSAKE.memories[0].url;
+      }
+      renderLetterText();
+    }
+
+    const TRACKS = [
+      { id: 'fairytale', name: 'Candlelight Piano & Strings' },
+      { id: 'starlight', name: 'Acoustic Starlight Serenade' },
+      { id: 'musicbox', name: 'Midnight Music Box' }
+    ];
+
+    let audioCtx = null, masterGain = null, dryBus = null, wetBus = null, convolver = null;
+    let currentTrackIdx = 0, isMusicPlaying = false, sequencerTimer = null, seqStep = 0;
+    let musicMode = 'custom';
+    let bonusAudioName = 'Special Song';
+
+    function createStereoReverbIR(ctx, duration = 2.6, decay = 2.3) {
+      const rate = ctx.sampleRate, length = Math.floor(rate * duration);
+      const impulse = ctx.createBuffer(2, length, rate);
+      for (let ch = 0; ch < 2; ch++) {
+        const data = impulse.getChannelData(ch);
+        for (let i = 0; i < length; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, decay) * 0.42;
+      }
+      return impulse;
+    }
+
+    function initStudioAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        audioCtx = new AC();
+        const masterFilter = audioCtx.createBiquadFilter();
+        masterFilter.type = 'lowpass'; masterFilter.frequency.value = 2800;
+        masterGain = audioCtx.createGain(); masterGain.gain.value = 0.7;
+        convolver = audioCtx.createConvolver(); convolver.buffer = createStereoReverbIR(audioCtx, 2.6, 2.2);
+        dryBus = audioCtx.createGain(); dryBus.gain.value = 0.65;
+        wetBus = audioCtx.createGain(); wetBus.gain.value = 0.45;
+        dryBus.connect(masterFilter); wetBus.connect(convolver); convolver.connect(masterFilter);
+        masterFilter.connect(masterGain); masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playFeltPiano(freq, duration = 2.0, vol = 0.12) {
+      if (!audioCtx || !freq) return;
+      const now = audioCtx.currentTime, osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = 'triangle'; osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now); gain.gain.linearRampToValueAtTime(vol, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+      osc.connect(gain); gain.connect(dryBus); gain.connect(wetBus);
+      osc.start(now); osc.stop(now + duration + 0.05);
+    }
+
+    function playCelesta(freq, duration = 1.8, vol = 0.085) {
+      if (!audioCtx || !freq) return;
+      const now = audioCtx.currentTime, osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now); gain.gain.linearRampToValueAtTime(vol, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+      osc.connect(gain); gain.connect(wetBus); gain.connect(dryBus);
+      osc.start(now); osc.stop(now + duration + 0.05);
+    }
+
+    function playWheelTick() {
+      initStudioAudio(); if (!audioCtx) return;
+      const now = audioCtx.currentTime, osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = 'triangle'; osc.frequency.setValueAtTime(920, now); osc.frequency.exponentialRampToValueAtTime(340, now + 0.03);
+      gain.gain.setValueAtTime(0.09, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+      osc.connect(gain); gain.connect(dryBus); osc.start(now); osc.stop(now + 0.04);
+    }
+
+    const HB_MELODY = [261.63,261.63,293.66,261.63,349.23,329.63,null,null,261.63,261.63,293.66,261.63,392.00,349.23,null,null,261.63,261.63,523.25,440.00,349.23,329.63,293.66,null,466.16,466.16,440.00,349.23,392.00,349.23,null,null];
+    const HARP_CHORDS = [[261.63,329.63,392.00,523.25],[220.00,261.63,329.63,440.00],[174.61,220.00,261.63,349.23],[196.00,246.94,293.66,392.00]];
+    const MUSICBOX_NOTES = [523.25,659.25,783.99,987.77,783.99,659.25,440.00,523.25,659.25,880.00,659.25,523.25];
+    const STARLIGHT_NOTES = [196.00,246.94,293.66,369.99,293.66,246.94,164.81,246.94,293.66,392.00,293.66,246.94];
+
+    function runMusicStep() {
+      if (!isMusicPlaying) return;
+      const track = TRACKS[currentTrackIdx].id;
+      if (track === 'fairytale') {
+        const chord = HARP_CHORDS[Math.floor(seqStep / 8) % HARP_CHORDS.length];
+        playCelesta(chord[seqStep % chord.length], 2.0, 0.065);
+        const mel = HB_MELODY[seqStep % HB_MELODY.length];
+        if (mel) playFeltPiano(mel * 2, 1.9, 0.095);
+        seqStep++;
+      } else if (track === 'musicbox') {
+        playCelesta(MUSICBOX_NOTES[seqStep % MUSICBOX_NOTES.length], 2.2, 0.08);
+        seqStep++;
+      } else {
+        const note = STARLIGHT_NOTES[seqStep % STARLIGHT_NOTES.length];
+        playFeltPiano(note, 2.1, 0.095);
+        if (seqStep % 3 === 0) playCelesta(note * 2, 1.8, 0.05);
+        seqStep++;
+      }
+    }
+
+    function stopAllMusicElements() {
+      clearInterval(sequencerTimer);
+      const cEl = document.getElementById('custom-audio-el');
+      con
