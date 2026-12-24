@@ -424,3 +424,62 @@ body::after {
   0%, 100% { box-shadow: 0 0 0 3px #0f172a, 0 0 14px #38bdf8, 0 0 30px rgba(236, 72, 153, 0.5), inset 0 0 14px rgba(56, 189, 248, 0.3); }
   50% { box-shadow: 0 0 0 3px #0f172a, 0 0 26px #38bdf8, 0 0 44px rgba(236, 72, 153, 0.8), inset 0 0 24px rgba(56, 189, 248, 0.5); }
 }
+/* ===== 28-Candle Flipbook Card ===== */
+.flipbook-28-wrap {
+  perspective: 1100px;
+  width: 100%;
+  max-width: 280px;
+  margin: 12px auto 14px;
+}
+.flipbook-28-card {
+  position: relative;
+  width: 100%;
+  height: 158px;
+  border-radius: 18px;
+  border: 2px solid #e9b949;
+  background: linear-gradient(155deg, #1e0b5c 0%, #0b0b12 100%);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 22px rgba(245, 196, 81, 0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.flipbook-28-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65), 0 0 30px rgba(255, 79, 163, 0.45);
+}
+.flipbook-28-num {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 3.4rem;
+  font-weight: 700;
+  line-height: 1;
+  background: linear-gradient(120deg, #fff4c9, #f5c451, #ff85b3);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(245, 196, 81, 0.35));
+}
+.flipbook-28-num.flip-tick {
+  animation: flipTick 0.22s ease;
+}
+@keyframes flipTick {
+  0% { transform: rotateX(-75deg) scale(0.92); opacity: 0.4; }
+  100% { transform: rotateX(0deg) scale(1); opacity: 1; }
+}
+.flipbook-28-candles {
+  font-size: 0.9rem;
+  letter-spacing: 0.14em;
+  margin-top: 6px;
+  min-height: 20px;
+}
+.flipbook-28-caption {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.6rem;
+  color: #fde047;
+  margin-top: 4px;
+  line-height: 1.1;
+}
