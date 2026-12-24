@@ -375,3 +375,33 @@
     requestAnimationFrame(frame);
   }
 })();
+let flip28Timer = null;
+function playFlipbook28() {
+  if (flip28Timer) clearInterval(flip28Timer);
+  const numEl = document.getElementById('flipbook-28-num');
+  const candlesEl = document.getElementById('flipbook-28-candles');
+  const capEl = document.getElementById('flipbook-28-caption');
+  if (!numEl || !candlesEl || !capEl) return;
+
+  let n = 1;
+  capEl.textContent = 'Counting up to your special day...';
+  flip28Timer = setInterval(() => {
+    numEl.textContent = n;
+    numEl.classList.remove('flip-tick');
+    void numEl.offsetWidth;
+    numEl.classList.add('flip-tick');
+
+    const lit = Math.min(7, Math.ceil(n / 4));
+    candlesEl.textContent = '🕯️'.repeat(lit) + (n === 28 ? ' ✨' : '');
+
+    if (n >= 28) {
+      clearInterval(flip28Timer);
+      flip28Timer = null;
+      capEl.textContent = `Happy 28th Birthday, ${KEEPSAKE.recipient}!`;
+      if (typeof playHarpChime === 'function') playHarpChime();
+      if (typeof spawnConfettiShower === 'function') spawnConfettiShower(45);
+    }
+    n++;
+  }, 85);
+}
+
